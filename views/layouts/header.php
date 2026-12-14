@@ -31,6 +31,9 @@ $flashMessages = Security::consumeFlashes();
                     <?php if (Auth::can('service', 'index')): ?>
                         <a href="/index.php?controller=service&amp;action=index" class="nav-link">Servicios</a>
                     <?php endif; ?>
+                    <?php if (Auth::can('locker', 'index')): ?>
+                        <a href="/index.php?controller=locker&amp;action=index" class="nav-link">Casilleros</a>
+                    <?php endif; ?>
                     <?php if (Auth::can('user', 'index')): ?>
                         <a href="/index.php?controller=user&amp;action=index" class="nav-link">Usuarios</a>
                     <?php endif; ?>

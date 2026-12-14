@@ -164,7 +164,8 @@ class MemberController
             if ((string) $e->getCode() === '23503') {
                 Security::setFlash(
                     'error',
-                    'No se puede eliminar este miembro porque tiene registros asociados (como servicios contratados). '
+                    'No se puede eliminar este miembro porque tiene registros asociados '
+                    . '(como servicios contratados o historial de casilleros). '
                     . 'Puedes cambiar su estado a inactivo desde Editar.'
                 );
             } else {
