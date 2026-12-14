@@ -158,6 +158,7 @@ jobs:
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_03_fase3_saneamiento.sql
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo1_servicios.sql
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo2_casilleros.sql
+          psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo3_rutinas.sql
 
       - name: Validar tablas, columnas ADR-003/ADR-004 y ausencia de duplicados
         env:
@@ -169,8 +170,8 @@ jobs:
           set -euo pipefail
           TABLES=$(psql -d test_gimnasio_db -tA -c \
             "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public';")
-          if [ "$TABLES" -lt 10 ]; then
-            echo "ERROR: Se esperaban al menos 10 tablas (base + Fase 3 + Módulos 1 y 2), encontradas: $TABLES"
+          if [ "$TABLES" -lt 12 ]; then
+            echo "ERROR: Se esperaban al menos 12 tablas (base + Fase 3 + Módulos 1 a 3), encontradas: $TABLES"
             exit 1
           fi
 
@@ -210,6 +211,13 @@ jobs:
             "SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'classes' AND column_name = 'instructor_id';")
           if [ "$INST_COL" -ne 1 ]; then
             echo "ERROR: Falta columna instructor_id en classes."
+            exit 1
+          fi
+
+          ROUTINE_INST_COL=$(psql -d test_gimnasio_db -tA -c \
+            "SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'workout_routines' AND column_name = 'instructor_id';")
+          if [ "$ROUTINE_INST_COL" -ne 1 ]; then
+            echo "ERROR: Falta columna instructor_id en workout_routines (ADR-003)."
             exit 1
           fi
 

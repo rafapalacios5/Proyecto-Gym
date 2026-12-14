@@ -36,6 +36,34 @@ class Validator
     }
 
     /**
+     * Valida que un valor represente un entero mayor o igual a 0.
+     *
+     * @param mixed $value
+     */
+    public static function nonNegativeInt($value): ?int
+    {
+        if (is_int($value)) {
+            return $value >= 0 ? $value : null;
+        }
+
+        if (!is_string($value)) {
+            return null;
+        }
+
+        $trimmed = trim($value);
+        if ($trimmed === '' || preg_match('/^(0|[1-9][0-9]*)$/', $trimmed) !== 1) {
+            return null;
+        }
+
+        $parsed = filter_var($trimmed, FILTER_VALIDATE_INT);
+        if ($parsed === false || $parsed < 0) {
+            return null;
+        }
+
+        return (int) $parsed;
+    }
+
+    /**
      * Valida un número decimal estrictamente mayor a 0 con hasta 2 decimales.
      *
      * @param mixed $value
