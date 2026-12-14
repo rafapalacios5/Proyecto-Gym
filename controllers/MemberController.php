@@ -157,8 +157,20 @@ class MemberController
             Security::redirect('/index.php?controller=member&action=index');
         }
 
-        $this->memberModel->delete($id);
-        Security::setFlash('success', 'Miembro eliminado exitosamente.');
+        try {
+            $this->memberModel->delete($id);
+            Security::setFlash('success', 'Miembro eliminado exitosamente.');
+        } catch (PDOException $e) {
+            if ((string) $e->getCode() === '23503') {
+                Security::setFlash(
+                    'error',
+                    'No se puede eliminar este miembro porque tiene registros asociados (como servicios contratados). '
+                    . 'Puedes cambiar su estado a inactivo desde Editar.'
+                );
+            } else {
+                throw $e;
+            }
+        }
         Security::redirect('/index.php?controller=member&action=index');
     }
 
