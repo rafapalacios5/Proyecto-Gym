@@ -40,6 +40,7 @@ $controllers = [
     'routine' => 'RoutineController',
     'diet' => 'DietController',
     'access' => 'AccessController',
+    'product' => 'ProductController',
 ];
 
 // Lista blanca de acciones públicas permitidas por controlador y método HTTP
@@ -142,6 +143,20 @@ $allowedActions = [
         'checkIn' => 'POST',
         'checkOut' => 'POST',
         'byMember' => 'GET',
+    ],
+    'product' => [
+        'index' => 'GET',
+        'create' => 'GET',
+        'store' => 'POST',
+        'edit' => 'GET',
+        'update' => 'POST',
+        'toggleStatus' => 'POST',
+        'restockForm' => 'GET',
+        'restockStore' => 'POST',
+        'saleForm' => 'GET',
+        'saleStore' => 'POST',
+        'sales' => 'GET',
+        'movements' => 'GET',
     ],
 ];
 

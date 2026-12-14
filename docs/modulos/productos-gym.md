@@ -1,6 +1,6 @@
 # Módulo 6 — Gestión de Productos del Gimnasio
 
-> **Estado**: Especificación preliminar (Fase 2). No implementado en código ni en base de datos. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL).
+> **Estado**: Implementado en Fase 4 (rama `feature/fase-4-modulo-6-productos`), pendiente de verificación en CI de GitHub Actions y fusión a `main`. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL), la separación financiera (`product_sales` independiente de `payments` y `member_services`) y el **ADR-006** (ventas y ajustes transaccionales con `FOR UPDATE`).
 
 ---
 

@@ -114,6 +114,20 @@ class Permissions
             'checkOut' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'byMember' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
         ],
+        'product' => [
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'create' => [self::ROLE_ADMIN],
+            'store' => [self::ROLE_ADMIN],
+            'edit' => [self::ROLE_ADMIN],
+            'update' => [self::ROLE_ADMIN],
+            'toggleStatus' => [self::ROLE_ADMIN],
+            'restockForm' => [self::ROLE_ADMIN],
+            'restockStore' => [self::ROLE_ADMIN],
+            'saleForm' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'saleStore' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'sales' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'movements' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+        ],
     ];
 
     /**
