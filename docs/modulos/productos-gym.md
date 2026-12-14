@@ -1,6 +1,6 @@
 # Módulo 6 — Gestión de Productos del Gimnasio
 
-> **Estado**: Implementado en Fase 4 (rama `feature/fase-4-modulo-6-productos`), pendiente de verificación en CI de GitHub Actions y fusión a `main`. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL), la separación financiera (`product_sales` independiente de `payments` y `member_services`) y el **ADR-006** (ventas y ajustes transaccionales con `FOR UPDATE`).
+> **Estado**: Implementado en Fase 4, verificado en CI e integrado en `main` (PR #7, `9e11f09`). Pendiente verificación E2E en navegador y dos nodos (Fase 5). Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md), separación financiera (`product_sales`) y **ADR-006** (`FOR UPDATE`).
 
 ---
 

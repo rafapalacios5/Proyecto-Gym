@@ -8,7 +8,7 @@ Este archivo define el protocolo obligatorio que **cualquier agente de programac
 
 Antes de crear, editar o eliminar cualquier archivo de código o configuración, el agente **debe obligatoriamente**:
 
-1. Leer [GEMINI.md](./GEMINI.md).
+1. Leer [docs/arquitectura/arquitectura-actual.md](./docs/arquitectura/arquitectura-actual.md).
 2. Leer [docs/arquitectura/arquitectura-objetivo.md](./docs/arquitectura/arquitectura-objetivo.md).
 3. Leer [docs/arquitectura/decisiones-arquitectonicas.md](./docs/arquitectura/decisiones-arquitectonicas.md).
 4. Leer [docs/desarrollo/reglas-obligatorias.md](./docs/desarrollo/reglas-obligatorias.md).
@@ -24,7 +24,7 @@ Antes de crear, editar o eliminar cualquier archivo de código o configuración,
   - **Nodo 1**: Nginx como Reverse Proxy (sin PHP, sin PostgreSQL, sin credenciales de BD).
   - **Nodo 2**: Nginx + PHP-FPM + PHP 8.x + PostgreSQL accesible exclusivamente de forma local (`localhost`).
 - **No asumir implementación**: diferenciar siempre entre lo que ya existe en el código ([docs/arquitectura/arquitectura-actual.md](./docs/arquitectura/arquitectura-actual.md)) y lo que está diseñado para implementarse ([docs/desarrollo/plan-desarrollo.md](./docs/desarrollo/plan-desarrollo.md)).
-- **No inventar requisitos ni resolver unilateralmente ADRs pendientes**: si una tarea depende de una decisión abierta en [docs/arquitectura/decisiones-arquitectonicas.md](./docs/arquitectura/decisiones-arquitectonicas.md) (ej. `ADR-003` Instructores o `ADR-004` Vigencia de pagos), detenerse y solicitar confirmación.
+- **No inventar requisitos ni resolver unilateralmente ADRs pendientes**: si una tarea depende de una decisión abierta en [docs/arquitectura/decisiones-arquitectonicas.md](./docs/arquitectura/decisiones-arquitectonicas.md), detenerse y solicitar confirmación.
 
 ---
 
