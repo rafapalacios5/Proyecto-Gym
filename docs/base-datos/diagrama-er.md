@@ -1,8 +1,8 @@
 # Diagrama Entidad-Relación (Modelo Actual + Propuesto)
 
-Este diagrama consolidado en Mermaid representa las **4 tablas existentes** (`members`, `classes`, `membership_types`, `payments`), las **tablas de soporte** (`users` e `instructors` sujeta a ADR-003) y las **11 tablas propuestas** para los seis módulos nuevos, manteniendo compatibilidad total con PostgreSQL.
+Este diagrama consolidado en Mermaid representa las **6 tablas implementadas hasta la Fase 3** (`users`, `members`, `instructors`, `classes`, `membership_types`, `payments`) y las **11 tablas propuestas** para los seis módulos nuevos de la Fase 4, manteniendo compatibilidad total con PostgreSQL.
 
-> **Nota**: Las tablas y columnas marcadas como propuestas pertenecen al diseño de la Fase 2 y aún no están aplicadas en `database/schema.sql`.
+> **Nota**: Las tablas de los 6 módulos de ampliación pertenecen al diseño aprobado y aún no están aplicadas en `database/schema.sql`. Conforme a ADR-003, `instructors` se relaciona con `classes` y `workout_routines`, y **no** con `diet_plans`.
 
 ```mermaid
 erDiagram
@@ -145,7 +145,6 @@ erDiagram
     DIET_PLANS {
         serial id PK
         integer member_id FK
-        integer instructor_id FK
         varchar name
         varchar goal
         integer daily_calories_target
@@ -221,7 +220,6 @@ erDiagram
     USERS ||--o| INSTRUCTORS : "asocia opcionalmente"
     INSTRUCTORS ||--o{ CLASSES : "imparte (ADR-003)"
     INSTRUCTORS ||--o{ WORKOUT_ROUTINES : "supervisa (ADR-003)"
-    INSTRUCTORS ||--o{ DIET_PLANS : "elabora (ADR-003)"
 
     MEMBERS ||--o{ PAYMENTS : "realiza"
     MEMBERSHIP_TYPES ||--o{ PAYMENTS : "define"
@@ -256,8 +254,8 @@ erDiagram
 
 | Bloque | Tablas | Estado |
 | :--- | :--- | :--- |
-| **Existentes** | `members`, `classes`, `membership_types`, `payments` | Implementadas en `database/schema.sql` (`coverage_start_date`, `coverage_end_date` e `instructor_id` son adiciones propuestas según ADR-003/ADR-004). |
-| **Seguridad / Soporte** | `users`, `instructors` | Propuestas (`instructors` sujeta a ADR-003). |
+| **Existentes (base + Fase 3)** | `members`, `classes`, `membership_types`, `payments` | Implementadas y verificadas en `database/schema.sql` (incluyendo `classes.instructor_id` ADR-003 y `payments.coverage_start_date`/`coverage_end_date` ADR-004). |
+| **Seguridad / Soporte (Fase 3)** | `users`, `instructors` | Implementadas y verificadas en `database/schema.sql` (ADR-003 / ADR-005). |
 | **Módulo 1 — Servicios** | `services`, `member_services` | Propuestas. |
 | **Módulo 2 — Casilleros** | `lockers`, `locker_assignments` | Propuestas. |
 | **Módulo 3 — Rutinas** | `workout_routines`, `routine_exercises` | Propuestas. |

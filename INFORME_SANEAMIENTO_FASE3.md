@@ -1,6 +1,6 @@
 # Informe de Saneamiento Técnico y Seguridad — Fase 3
 
-- **Rama de trabajo**: `feature/fase-3-saneamiento` (creada a partir de `main`, sin commits/push/merge aún).
+- **Rama de trabajo**: `feature/fase-3-saneamiento` (PR #1 fusionado en `main`, commit `2c7a8b4`).
 - **Arquitectura respetada**: **Arquitectura A** (PHP 8.x tradicional + MVC + SSR + Nginx Reverse Proxy en Nodo 1 -> Nginx + PHP-FPM + PostgreSQL local en Nodo 2).
 - **Alcance respetado**: No se implementaron los seis módulos principales (Servicios, Casilleros, Rutinas, Dietas, Accesos ni Productos); únicamente el saneamiento técnico, seguridad, autenticación/RBAC (ADR-005), vigencia de membresías (ADR-004), módulo completo de Instructores (ADR-003), pipeline DevSecOps y preparación de dos nodos.
 
@@ -59,23 +59,33 @@
   - `classes.instructor_id INTEGER REFERENCES instructors(id) ON DELETE SET NULL` + enlace automático por nombre para filas previas.
   - `payments.coverage_start_date DATE`, `payments.coverage_end_date DATE` + `CHECK chk_payments_coverage_dates` + backfill idempotente en orden cronológico por miembro. Los registros históricos sin `payment_date` o sin `duration_days > 0` permanecen en `NULL` (sin inventar fechas) y se alertan en `views/payments/index.php` para revisión manual.
 - **Índices nuevos**: `idx_users_role_status`, `idx_instructors_status`, `idx_classes_instructor_id`, `uq_classes_name_time_days`, `idx_payments_member_date`, `idx_payments_membership_type_id`, `idx_payments_member_coverage`.
-- **Estado de ejecución**: scripts listos e idempotentes; **pendientes de ejecución en PostgreSQL real** por ausencia de `psql` en el equipo local.
+- **Estado de ejecución**: scripts idempotentes **verificados en PostgreSQL 14 mediante GitHub Actions** (doble ejecución consecutiva de `database/schema.sql` + `database/migrations/2026_03_fase3_saneamiento.sql` con `-v ON_ERROR_STOP=1` y pruebas de integración PDO en el run `#49306611772`); pendientes de ejecución manual en entorno local/servidor de producción.
 
 ---
 
 ## 4. Pruebas ejecutadas vs. pruebas pendientes
 
-### Ejecutadas y verificadas localmente (sin runtime PHP/PostgreSQL)
+### Ejecutadas y verificadas en GitHub Actions (`main`, commit `2c7a8b4`)
+- **`CI/CD Pipeline - DevSecOps`** (run `#49306611772`): **APROBADO ✅**
+  - Sintaxis PHP 8.1 (`php -l` bloqueante sobre todos los archivos): ✅
+  - `PHP_CodeSniffer` PSR-12 (0 errores, 0 advertencias en 24 archivos): ✅
+  - `PHPStan` nivel 5 (0 errores en 24/24 archivos): ✅
+  - `composer audit` + SAST (funciones peligrosas, SQL parametrizado, escape de superglobales, ausencia de credenciales en `config/`): ✅
+  - PostgreSQL 14: doble ejecución idempotente de `database/schema.sql` + migración `2026_03_fase3_saneamiento.sql` con `ON_ERROR_STOP=1`, verificación de 6 tablas, `classes = 3` sin duplicados y columnas ADR-003/ADR-004: ✅
+  - `PHPUnit` (`SecurityAndValidatorTest`, `PermissionsAndAuthTest`, `PaymentCoverageTest` y `DatabaseSchemaIntegrationTest` contra PostgreSQL 14): ✅
+  - Validación de estructura y generación de `build-report.md`: ✅
+- **`Security Scan`** (run `#49306612555`): **APROBADO ✅** (`composer audit`, TruffleHog en historial completo, verificación `config/` y ausencia de `.env`; Snyk omitido explícitamente por no existir `SNYK_TOKEN`, sin marcarse como aprobado).
+- **`Deploy Package`** (run `#49306815741`): **APROBADO ✅** (activado automáticamente por `workflow_run` tras éxito de CI en `main`; empaquetó `deploy.tar.gz` sin `.env`).
+
+### Ejecutadas y verificadas localmente
 - `./run-pipeline.sh`: estructura completa (`OK`), controles SAST sin falsos positivos (`OK`), sintaxis `bash -n` de los 5 scripts shell (`OK`).
 - `./deploy-cliente.sh 192.168.1.20 80 192.168.1.10 --dry-run` y `./deploy-servidor.sh 192.168.1.10 80 --dry-run`: configuración Nginx generada correctamente para Arquitectura A.
-- Validación estática con Python 3.14: JSON (`composer.json`), XML (`phpunit.xml`, `.phpcs.xml`), cero `continue-on-error`/`|| true` en `.github/workflows/*.yml`, 25 archivos PHP revisados con 0 líneas >120 caracteres, 0 espacios finales, 0 `require` de nivel superior en clases (`PSR1.Files.SideEffects`), 0 llamadas a `die()`, 0 `onclick=` inline en `views/` y 100 % de formularios `POST` protegidos con `Security::csrfField()`.
+- Validación estática (JSON, XML, cero `continue-on-error`/`|| true`, 0 `onclick=` inline, 100 % formularios `POST` con `Security::csrfField()`, 0 enlaces Markdown rotos).
 
-### Pendientes de verificación en entorno con PHP 8.1+, Composer, PostgreSQL 14+ y Nginx
-- `php -l`, `composer install`, `./vendor/bin/phpcs`, `./vendor/bin/phpstan`, `composer audit`.
-- Ejecución de `database/schema.sql` (2 veces con `ON_ERROR_STOP=1`) y `database/migrations/2026_03_fase3_saneamiento.sql` en PostgreSQL 14+.
-- Ejecución de `php database/seed_users.php` y pruebas de regresión manuales en navegador (login, RBAC, CRUD Miembros/Clases/Pagos/Instructores/Usuarios, renovaciones anticipadas).
-- Ejecución de `./vendor/bin/phpunit --testdox` (unitarias e integración PostgreSQL).
-- Ejecución real de GitHub Actions (`ci-cd.yml`, `security.yml`, `deploy.yml`) tras autorización de push, y verificación en dos nodos reales con Nginx + PHP-FPM + firewall.
+### Pendientes de verificación en entorno de ejecución/despliegue real
+- Ejecución manual de `php database/seed_users.php` y pruebas funcionales de regresión en navegador (login/logout, cookies de sesión, respuestas HTTP `403`/`405`, CRUD Miembros/Clases/Pagos con renovación anticipada/Instructores/Usuarios).
+- Pruebas reales en dos nodos independientes (Nodo 1 Nginx Reverse Proxy -> Nodo 2 Nginx + PHP-FPM + PostgreSQL local y bloqueo del puerto `5432` por firewall).
+- Escaneo Snyk (condicional a configurar `SNYK_TOKEN` en GitHub Secrets).
 
 ---
 

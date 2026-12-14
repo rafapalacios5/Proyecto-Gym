@@ -21,9 +21,9 @@
 
 | Tabla existente | Cambio propuesto | Justificación | Dependencia / Estado |
 | :--- | :--- | :--- | :--- |
-| `payments` | Agregar `coverage_start_date DATE`, `coverage_end_date DATE` y `CHECK (coverage_end_date >= coverage_start_date)` (nullable temporalmente para compatibilidad o con backfill automático `payment_date + duration_days`). | Permitir validar vigencia exacta de membresía en Gestión de Accesos sin depender de cambios futuros en `membership_types.duration_days`. | **Pendiente de aprobación (ADR-004)** |
-| `classes` | Agregar `instructor_id INTEGER NULL REFERENCES instructors(id) ON DELETE SET NULL` (conservando `instructor VARCHAR(100)` por compatibilidad) y restricción/clave idempotente para semilla. | Integrar Clases con el catálogo de Instructores sin romper el CRUD actual. | **Pendiente de aprobación (ADR-003)** |
-| `payments` (índices) | Crear `idx_payments_member_id`, `idx_payments_membership_type_id`, `idx_payments_payment_date`. | Mejorar rendimiento de consultas de historial y verificación de accesos. | Recomendado |
+| `payments` | Agregar `coverage_start_date DATE`, `coverage_end_date DATE` y `CHECK (coverage_end_date >= coverage_start_date)` con backfill idempotente y continuidad en renovaciones anticipadas. | Permitir validar vigencia exacta de membresía en Gestión de Accesos sin depender de cambios futuros en `membership_types.duration_days`. | **Aprobada e implementada en Fase 3 (ADR-004)** |
+| `classes` | Agregar `instructor_id INTEGER NULL REFERENCES instructors(id) ON DELETE SET NULL` (conservando `instructor VARCHAR(100)` por compatibilidad) y restricción/clave idempotente para semilla. | Integrar Clases con el catálogo de Instructores sin romper el CRUD actual. | **Aprobada e implementada en Fase 3 (ADR-003)** |
+| `payments` (índices) | Crear `idx_payments_member_date`, `idx_payments_membership_type_id`, `idx_payments_member_coverage`. | Mejorar rendimiento de consultas de historial y verificación de accesos. | **Implementado en Fase 3** |
 
 ---
 
@@ -44,7 +44,7 @@
 | `created_at` | `TIMESTAMP` | `NOT NULL DEFAULT CURRENT_TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` | `NOT NULL DEFAULT CURRENT_TIMESTAMP` |
 
-#### `instructors` *(Condicional a ADR-003)*
+#### `instructors` *(Aprobada e implementada en Fase 3 — ADR-003)*
 | Columna | Tipo | Restricciones |
 | :--- | :--- | :--- |
 | `id` | `SERIAL` | `PRIMARY KEY` |
@@ -128,7 +128,6 @@
 | :--- | :--- | :--- |
 | `id` | `SERIAL` | `PRIMARY KEY` |
 | `member_id` | `INTEGER` | `NOT NULL REFERENCES members(id) ON DELETE RESTRICT` |
-| `instructor_id` | `INTEGER` | `NULL REFERENCES instructors(id) ON DELETE SET NULL` *(según ADR-003)* |
 | `name` | `VARCHAR(120)` | `NOT NULL` |
 | `goal` | `VARCHAR(100)` | `NULL` *(ej. Hipertrofia, Resistencia, Fuerza)* |
 | `level` | `VARCHAR(20)` | `NOT NULL DEFAULT 'beginner' CHECK (level IN ('beginner', 'intermediate', 'advanced'))` |
@@ -161,7 +160,6 @@
 | :--- | :--- | :--- |
 | `id` | `SERIAL` | `PRIMARY KEY` |
 | `member_id` | `INTEGER` | `NOT NULL REFERENCES members(id) ON DELETE RESTRICT` |
-| `instructor_id` | `INTEGER` | `NULL REFERENCES instructors(id) ON DELETE SET NULL` *(según ADR-003)* |
 | `name` | `VARCHAR(120)` | `NOT NULL` |
 | `goal` | `VARCHAR(100)` | `NULL` *(ej. Mantenimiento, Déficit calórico general — sin fines médicos)* |
 | `daily_calories_target` | `INTEGER` | `NULL CHECK (daily_calories_target IS NULL OR daily_calories_target > 0)` |
@@ -273,7 +271,7 @@
   - `members` 1:N `product_sales` (opcional)
   - `products` 1:N `product_stock_movements`
   - `product_sales` 1:N `product_stock_movements` (opcional)
-  - `instructors` 1:N `workout_routines`, `diet_plans`, `classes` *(condicional a ADR-003)*
+  - `instructors` 1:N `classes` (Fase 3) y `workout_routines` (Fase 4) *(ADR-003; no se relaciona con `diet_plans`)*
   - `users` 1:N `access_logs`, `product_sales`, `product_stock_movements`
 - **Relación N:M (resuelta con tabla intermedia con atributos)**:
   - `members` N:M `services` mediante `member_services`.

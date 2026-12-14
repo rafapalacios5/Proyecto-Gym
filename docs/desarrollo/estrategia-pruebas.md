@@ -1,6 +1,6 @@
 # Estrategia de Pruebas del Proyecto
 
-> **Estado actualizado (Fase 3)**: Se creó `phpunit.xml` y la suite inicial en `tests/` (`tests/bootstrap.php`, `tests/Unit/SecurityAndValidatorTest.php`, `tests/Unit/PermissionsAndAuthTest.php`, `tests/Unit/PaymentCoverageTest.php` y `tests/Integration/DatabaseSchemaIntegrationTest.php`), integrada de forma bloqueante en `.github/workflows/ci-cd.yml`. Debido a que el entorno local carece de `php`, `composer` y `psql`, las pruebas automatizadas están **implementadas pero pendientes de ejecución en runtime** (CI o equipo con PHP 8.1+ y PostgreSQL 14+).
+> **Estado actualizado (Cierre Fase 3)**: Se creó `phpunit.xml` y la suite inicial en `tests/` (`tests/bootstrap.php`, `tests/Unit/SecurityAndValidatorTest.php`, `tests/Unit/PermissionsAndAuthTest.php`, `tests/Unit/PaymentCoverageTest.php` y `tests/Integration/DatabaseSchemaIntegrationTest.php`), **ejecutada y aprobada en GitHub Actions contra PHP 8.1 y PostgreSQL 14** (`main`, run `#49306611772`). Quedan pendientes las pruebas manuales E2E en navegador y en dos nodos reales.
 
 ---
 

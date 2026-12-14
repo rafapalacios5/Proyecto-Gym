@@ -1,6 +1,6 @@
 # Plan Preliminar de Desarrollo (Incrementos)
 
-> **Estado actualizado (Post-Fase 3)**: Los **Incrementos 1, 2 y 3** (saneamiento de seguridad/auth/RBAC, vigencia de membresías ADR-004, módulo completo de Instructores ADR-003, corrección bloqueante del pipeline DevSecOps y preparación de scripts/guías de dos nodos bajo Arquitectura A) fueron **implementados en la rama `feature/fase-3-saneamiento`** y se encuentran pendientes de verificación en runtime PHP/PostgreSQL/GitHub Actions. Los **Incrementos 4 a 9** (los seis módulos principales) y el **Incremento 10** permanecen sin implementar hasta recibir aprobación.
+> **Estado actualizado (Cierre Fase 3)**: Los **Incrementos 1, 2 y 3** (saneamiento de seguridad/auth/RBAC, vigencia de membresías ADR-004, módulo completo de Instructores ADR-003, corrección bloqueante del pipeline DevSecOps y preparación de scripts/guías de dos nodos bajo Arquitectura A) fueron **fusionados en `main` (`2c7a8b4`) y verificados en verde en GitHub Actions** (`CI/CD Pipeline - DevSecOps`, `Security Scan` y `Deploy Package`), quedando solo las pruebas E2E en navegador y en dos nodos físicos/virtuales. Los **Incrementos 4 a 9** (los seis módulos principales) y el **Incremento 10** permanecen listos para la Fase 4 tras aprobación.
 
 ---
 

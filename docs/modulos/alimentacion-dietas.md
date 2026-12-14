@@ -14,7 +14,7 @@ Permitir registrar, organizar y consultar **planes de alimentación y dietas sem
 
 ## 2. Alcance funcional
 
-- Crear y editar planes alimenticios asignados a un miembro (nombre, objetivo general, meta calórica diaria opcional, vigencia, notas y opcionalmente instructor responsable).
+- Crear y editar planes alimenticios asignados a un miembro (nombre, objetivo general, meta calórica diaria opcional, vigencia y notas). *(Nota ADR-003: no se relaciona la tabla `instructors` con `diet_plans`.)*
 - Organizar las comidas de **Lunes a Domingo** para los 5 tiempos de comida:
   1. Desayuno (`breakfast`)
   2. Media mañana (`mid_morning`)
@@ -68,7 +68,6 @@ Permitir registrar, organizar y consultar **planes de alimentación y dietas sem
 
 - **Cabecera (`diet_plans`)**:
   - `member_id`: entero positivo existente en `members`.
-  - `instructor_id`: opcional; si se proporciona, entero positivo existente en `instructors` *(según ADR-003)*.
   - `name`: requerido, 2–120 caracteres.
   - `goal`: opcional, máximo 100 caracteres.
   - `daily_calories_target`: opcional, entero `> 0` (ej. 800–10000).
@@ -87,7 +86,7 @@ Permitir registrar, organizar y consultar **planes de alimentación y dietas sem
 ## 7. Relaciones con módulos existentes
 
 - **`members`**: relación `1:N` hacia `diet_plans(member_id)` (`ON DELETE RESTRICT`).
-- **`instructors`** *(condicional a ADR-003)*: relación `1:N` opcional hacia `diet_plans(instructor_id)` (`ON DELETE SET NULL`).
+- *(Decisión ADR-003 aprobada: no se relaciona `instructors` con `diet_plans`.)*
 
 ---
 
@@ -99,7 +98,6 @@ Permitir registrar, organizar y consultar **planes de alimentación y dietas sem
 - **PK**: `id SERIAL PRIMARY KEY`
 - **FKs**:
   - `member_id INTEGER NOT NULL REFERENCES members(id) ON DELETE RESTRICT`
-  - `instructor_id INTEGER NULL REFERENCES instructors(id) ON DELETE SET NULL` *(según ADR-003)*
 - **Campos**: `name VARCHAR(120) NOT NULL`, `goal VARCHAR(100)`, `daily_calories_target INTEGER`, `start_date DATE NOT NULL DEFAULT CURRENT_DATE`, `end_date DATE`, `status VARCHAR(20) NOT NULL DEFAULT 'active'`, `notes TEXT`, `created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP`, `updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP`.
 - **Restricciones**: `CHECK (daily_calories_target IS NULL OR daily_calories_target > 0)`, `CHECK (end_date IS NULL OR end_date >= start_date)`, `CHECK (status IN ('active', 'finished'))`.
 - **Índices**: `idx_diet_plans_member_status (member_id, status)`.
