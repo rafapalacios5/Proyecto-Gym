@@ -71,6 +71,18 @@ class Permissions
             'assignStore' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'updateAssignmentStatus' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
         ],
+        'locker' => [
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'create' => [self::ROLE_ADMIN],
+            'store' => [self::ROLE_ADMIN],
+            'edit' => [self::ROLE_ADMIN],
+            'update' => [self::ROLE_ADMIN],
+            'toggleMaintenance' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'assignForm' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'assignStore' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'release' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'history' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+        ],
     ];
 
     /**

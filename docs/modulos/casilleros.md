@@ -1,6 +1,6 @@
 # Módulo 2 — Gestión de Casilleros
 
-> **Estado**: Especificación preliminar (Fase 2). No implementado en código ni en base de datos. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL).
+> **Estado**: Implementado en Fase 4 (rama `feature/fase-4-modulo-2-casilleros`), pendiente de verificación en CI de GitHub Actions y fusión a `main`. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL) y el **ADR-006** (transacciones con `FOR UPDATE` + índice único parcial `uq_locker_active_assignment`).
 
 ---
 

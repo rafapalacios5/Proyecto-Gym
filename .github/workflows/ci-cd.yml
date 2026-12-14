@@ -157,6 +157,7 @@ jobs:
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/schema.sql
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_03_fase3_saneamiento.sql
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo1_servicios.sql
+          psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo2_casilleros.sql
 
       - name: Validar tablas, columnas ADR-003/ADR-004 y ausencia de duplicados
         env:
@@ -168,8 +169,8 @@ jobs:
           set -euo pipefail
           TABLES=$(psql -d test_gimnasio_db -tA -c \
             "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public';")
-          if [ "$TABLES" -lt 8 ]; then
-            echo "ERROR: Se esperaban al menos 8 tablas (base + Fase 3 + Módulo 1 Servicios), encontradas: $TABLES"
+          if [ "$TABLES" -lt 10 ]; then
+            echo "ERROR: Se esperaban al menos 10 tablas (base + Fase 3 + Módulos 1 y 2), encontradas: $TABLES"
             exit 1
           fi
 
@@ -182,6 +183,19 @@ jobs:
           SERVICES_COUNT=$(psql -d test_gimnasio_db -tA -c "SELECT COUNT(*) FROM services;")
           if [ "$SERVICES_COUNT" -ne 3 ]; then
             echo "ERROR: La semilla de services no es idempotente (filas encontradas: $SERVICES_COUNT, esperadas: 3)."
+            exit 1
+          fi
+
+          LOCKERS_COUNT=$(psql -d test_gimnasio_db -tA -c "SELECT COUNT(*) FROM lockers;")
+          if [ "$LOCKERS_COUNT" -ne 5 ]; then
+            echo "ERROR: La semilla de lockers no es idempotente (filas encontradas: $LOCKERS_COUNT, esperadas: 5)."
+            exit 1
+          fi
+
+          LOCKER_UQ_IDX=$(psql -d test_gimnasio_db -tA -c \
+            "SELECT COUNT(*) FROM pg_indexes WHERE tablename = 'locker_assignments' AND indexname = 'uq_locker_active_assignment';")
+          if [ "$LOCKER_UQ_IDX" -ne 1 ]; then
+            echo "ERROR: Falta el índice único parcial uq_locker_active_assignment en locker_assignments."
             exit 1
           fi
 

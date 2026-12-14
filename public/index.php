@@ -36,6 +36,7 @@ $controllers = [
     'instructor' => 'InstructorController',
     'user' => 'UserController',
     'service' => 'ServiceController',
+    'locker' => 'LockerController',
 ];
 
 // Lista blanca de acciones públicas permitidas por controlador y método HTTP
@@ -95,6 +96,18 @@ $allowedActions = [
         'assignForm' => 'GET',
         'assignStore' => 'POST',
         'updateAssignmentStatus' => 'POST',
+    ],
+    'locker' => [
+        'index' => 'GET',
+        'create' => 'GET',
+        'store' => 'POST',
+        'edit' => 'GET',
+        'update' => 'POST',
+        'toggleMaintenance' => 'POST',
+        'assignForm' => 'GET',
+        'assignStore' => 'POST',
+        'release' => 'POST',
+        'history' => 'GET',
     ],
 ];
 
