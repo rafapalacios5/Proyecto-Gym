@@ -35,6 +35,7 @@ $controllers = [
     'payment' => 'PaymentController',
     'instructor' => 'InstructorController',
     'user' => 'UserController',
+    'service' => 'ServiceController',
 ];
 
 // Lista blanca de acciones públicas permitidas por controlador y método HTTP
@@ -82,6 +83,18 @@ $allowedActions = [
         'edit' => 'GET',
         'update' => 'POST',
         'toggleStatus' => 'POST',
+    ],
+    'service' => [
+        'index' => 'GET',
+        'create' => 'GET',
+        'store' => 'POST',
+        'edit' => 'GET',
+        'update' => 'POST',
+        'toggleStatus' => 'POST',
+        'assignments' => 'GET',
+        'assignForm' => 'GET',
+        'assignStore' => 'POST',
+        'updateAssignmentStatus' => 'POST',
     ],
 ];
 

@@ -1,6 +1,6 @@
 # Módulo 1 — Gestión de Servicios
 
-> **Estado**: Especificación preliminar (Fase 2). No implementado en código ni en base de datos. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL).
+> **Estado**: Implementado en la rama `feature/fase-4-modulo-1-servicios` (Fase 4 — Módulo 1). Pendiente validación de CI en GitHub Actions y pruebas funcionales en navegador. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL).
 
 ---
 
