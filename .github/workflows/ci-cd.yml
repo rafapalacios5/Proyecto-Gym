@@ -160,6 +160,7 @@ jobs:
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo2_casilleros.sql
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo3_rutinas.sql
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo4_dietas.sql
+          psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo5_accesos.sql
 
       - name: Validar tablas, columnas ADR-003/ADR-004 y ausencia de duplicados
         env:
@@ -171,8 +172,8 @@ jobs:
           set -euo pipefail
           TABLES=$(psql -d test_gimnasio_db -tA -c \
             "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public';")
-          if [ "$TABLES" -lt 14 ]; then
-            echo "ERROR: Se esperaban al menos 14 tablas (base + Fase 3 + Módulos 1 a 4), encontradas: $TABLES"
+          if [ "$TABLES" -lt 15 ]; then
+            echo "ERROR: Se esperaban al menos 15 tablas (base + Fase 3 + Módulos 1 a 5), encontradas: $TABLES"
             exit 1
           fi
 
