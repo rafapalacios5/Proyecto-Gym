@@ -83,6 +83,19 @@ class Permissions
             'release' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'history' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
         ],
+        'routine' => [
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'create' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'store' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'edit' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'update' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'toggleStatus' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'addExercise' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'editExercise' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'updateExercise' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'deleteExercise' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+        ],
     ];
 
     /**

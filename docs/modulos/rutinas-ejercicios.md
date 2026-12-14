@@ -1,6 +1,6 @@
 # Módulo 3 — Gestión de Rutinas de Ejercicios
 
-> **Estado**: Especificación preliminar (Fase 2). No implementado en código ni en base de datos. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL).
+> **Estado**: Implementado en Fase 4 (rama `feature/fase-4-modulo-3-rutinas`), pendiente de verificación en CI de GitHub Actions y fusión a `main`. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL) y el **ADR-003** (`workout_routines.instructor_id` -> `instructors(id)`).
 
 ---
 
