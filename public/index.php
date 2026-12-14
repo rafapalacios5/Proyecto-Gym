@@ -38,6 +38,7 @@ $controllers = [
     'service' => 'ServiceController',
     'locker' => 'LockerController',
     'routine' => 'RoutineController',
+    'diet' => 'DietController',
 ];
 
 // Lista blanca de acciones públicas permitidas por controlador y método HTTP
@@ -122,6 +123,17 @@ $allowedActions = [
         'editExercise' => 'GET',
         'updateExercise' => 'POST',
         'deleteExercise' => 'POST',
+    ],
+    'diet' => [
+        'index' => 'GET',
+        'show' => 'GET',
+        'create' => 'GET',
+        'store' => 'POST',
+        'edit' => 'GET',
+        'update' => 'POST',
+        'toggleStatus' => 'POST',
+        'saveMeal' => 'POST',
+        'deleteMeal' => 'POST',
     ],
 ];
 

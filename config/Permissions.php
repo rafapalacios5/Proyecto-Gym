@@ -96,6 +96,17 @@ class Permissions
             'updateExercise' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
             'deleteExercise' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
         ],
+        'diet' => [
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'create' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'store' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'edit' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'update' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'toggleStatus' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'saveMeal' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'deleteMeal' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+        ],
     ];
 
     /**
