@@ -60,7 +60,10 @@ jobs:
           rm -f deploy/.env deploy/.env.local deploy/config/.env
 
           tar -czf deploy.tar.gz deploy/
-          tar -tzf deploy.tar.gz | head -n 40
+          tar -tzf deploy.tar.gz > /tmp/deploy-manifest.txt
+          head -n 40 /tmp/deploy-manifest.txt
+          echo "Total de entradas empaquetadas: $(wc -l < /tmp/deploy-manifest.txt | tr -d ' ')"
+          rm -f /tmp/deploy-manifest.txt
 
       - name: Subir artefacto de despliegue
         uses: actions/upload-artifact@v4

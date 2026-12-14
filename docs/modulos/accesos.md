@@ -1,6 +1,6 @@
 # Módulo 5 — Gestión de Accesos
 
-> **Estado**: Implementado en Fase 4 (rama `feature/fase-4-modulo-5-accesos`), pendiente de verificación en CI de GitHub Actions y fusión a `main`. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL) y el **ADR-004** (validación de vigencia mediante `payments.coverage_start_date` / `coverage_end_date`).
+> **Estado**: Implementado en Fase 4, verificado en CI e integrado en `main` (PR #6, `596961a`). Pendiente verificación E2E en navegador y dos nodos (Fase 5). Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) y el **ADR-004** (vigencia real sobre `payments`).
 
 ---
 

@@ -1,6 +1,6 @@
 # Módulo 3 — Gestión de Rutinas de Ejercicios
 
-> **Estado**: Implementado en Fase 4 (rama `feature/fase-4-modulo-3-rutinas`), pendiente de verificación en CI de GitHub Actions y fusión a `main`. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL) y el **ADR-003** (`workout_routines.instructor_id` -> `instructors(id)`).
+> **Estado**: Implementado en Fase 4, verificado en CI e integrado en `main` (PR #4, `4820ab0`). Pendiente verificación E2E en navegador y dos nodos (Fase 5). Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) y el **ADR-003** (`workout_routines.instructor_id -> instructors(id)`).
 
 ---
 

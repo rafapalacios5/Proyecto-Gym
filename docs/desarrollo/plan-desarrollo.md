@@ -1,6 +1,28 @@
 # Plan Preliminar de Desarrollo (Incrementos)
 
-> **Estado actualizado (Cierre Fase 3)**: Los **Incrementos 1, 2 y 3** (saneamiento de seguridad/auth/RBAC, vigencia de membresías ADR-004, módulo completo de Instructores ADR-003, corrección bloqueante del pipeline DevSecOps y preparación de scripts/guías de dos nodos bajo Arquitectura A) fueron **fusionados en `main` (`2c7a8b4`) y verificados en verde en GitHub Actions** (`CI/CD Pipeline - DevSecOps`, `Security Scan` y `Deploy Package`), quedando solo las pruebas E2E en navegador y en dos nodos físicos/virtuales. Los **Incrementos 4 a 9** (los seis módulos principales) y el **Incremento 10** permanecen listos para la Fase 4 tras aprobación.
+> **Estado actualizado (Cierre Fase 4 — `main` en `9e11f09`)**:
+> - **Fase 1 (Auditoría técnica)**: Completada ([AUDITORIA_TECNICA_FASE1.md](../../AUDITORIA_TECNICA_FASE1.md)).
+> - **Fase 2 (Arquitectura y diseño)**: Completada (`bfb0fd7`).
+> - **Fase 3 (Incrementos 1, 2 y 3 — Saneamiento, seguridad, DevSecOps y preparación dos nodos)**: Completada, verificada en CI e integrada en `main` (PR #1, `2c7a8b4`).
+> - **Fase 4 (Incrementos 4 a 9 — Los 6 módulos funcionales)**: Completada, verificada en CI (`CI/CD Pipeline - DevSecOps`) e integrada en `main` mediante PRs #2 a #7 (`5468658`, `a94bf99`, `4820ab0`, `6af9250`, `596961a`, `9e11f09`).
+> - **Fase 5 (Incremento 10 — Integración final, pruebas E2E y despliegue real en dos nodos)**: **Pendiente** de aprobación para iniciar.
+
+---
+
+## Resumen de avance por incremento
+
+| Incremento | Fase | Estado real | Evidencia en `main` |
+| :--- | :--- | :--- | :--- |
+| 1. Seguridad, Auth/RBAC, ADR-003 y ADR-004 | Fase 3 | Implementado y verificado en CI | PR #1 (`2c7a8b4`) |
+| 2. Pipeline DevSecOps bloqueante | Fase 3 | Implementado y verificado en CI *(fix pendiente de merge en `deploy.yml`)* | PR #1 (`2c7a8b4`) |
+| 3. Preparación scripts/guías de dos nodos | Fase 3 | Implementado; verificación real en dos nodos en Fase 5 | PR #1 (`2c7a8b4`) |
+| 4. Módulo 1 — Servicios | Fase 4 | Implementado y verificado en CI | PR #2 (`5468658`) |
+| 5. Módulo 2 — Casilleros | Fase 4 | Implementado y verificado en CI | PR #3 (`a94bf99`) |
+| 6. Módulo 3 — Rutinas de Ejercicios | Fase 4 | Implementado y verificado en CI | PR #4 (`4820ab0`) |
+| 7. Módulo 4 — Alimentación y Dietas | Fase 4 | Implementado y verificado en CI | PR #5 (`6af9250`) |
+| 8. Módulo 5 — Gestión de Accesos | Fase 4 | Implementado y verificado en CI | PR #6 (`596961a`) |
+| 9. Módulo 6 — Productos e Inventario | Fase 4 | Implementado y verificado en CI | PR #7 (`9e11f09`) |
+| 10. Integración final, E2E y despliegue dos nodos | Fase 5 | **Pendiente** | — |
 
 ---
 
@@ -98,9 +120,9 @@ flowchart TD
     I2 --> I3["3. Infraestructura Dos Nodos"]
     I2 --> I4["4. Módulo Servicios"]
     I2 --> I5["5. Módulo Casilleros"]
-    I2 --> I6["6. Módulo Rutinas\n(Depende ADR-003)"]
-    I2 --> I7["7. Módulo Dietas\n(Depende ADR-003)"]
-    I2 --> I8["8. Módulo Accesos\n(Depende ADR-004)"]
+    I2 --> I6["6. Módulo Rutinas\n(ADR-003 implementado)"]
+    I2 --> I7["7. Módulo Dietas\n(Sin instructor_id)"]
+    I2 --> I8["8. Módulo Accesos\n(ADR-004 implementado)"]
     I2 --> I9["9. Módulo Productos"]
     I3 --> I10["10. Integración y Despliegue Final"]
     I4 --> I10

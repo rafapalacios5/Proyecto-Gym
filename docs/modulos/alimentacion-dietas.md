@@ -1,6 +1,6 @@
 # Módulo 4 — Gestión de Alimentación y Dietas Semanales
 
-> **Estado**: Implementado en Fase 4 (rama `feature/fase-4-modulo-4-dietas`), pendiente de verificación en CI de GitHub Actions y fusión a `main`. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL) y el **ADR-003** (`diet_plans` sin relación con `instructors`, alcance estrictamente administrativo sin diagnósticos médicos).
+> **Estado**: Implementado en Fase 4, verificado en CI e integrado en `main` (PR #5, `6af9250`). Pendiente verificación E2E en navegador y dos nodos (Fase 5). Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md), el **ADR-003** (sin `instructor_id`) y alcance estrictamente administrativo sin diagnósticos médicos.
 
 ---
 

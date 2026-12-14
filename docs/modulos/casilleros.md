@@ -1,6 +1,6 @@
 # Módulo 2 — Gestión de Casilleros
 
-> **Estado**: Implementado en Fase 4 (rama `feature/fase-4-modulo-2-casilleros`), pendiente de verificación en CI de GitHub Actions y fusión a `main`. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL) y el **ADR-006** (transacciones con `FOR UPDATE` + índice único parcial `uq_locker_active_assignment`).
+> **Estado**: Implementado en Fase 4, verificado en CI e integrado en `main` (PR #3, `a94bf99`). Pendiente verificación E2E en navegador y dos nodos (Fase 5). Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) y el **ADR-006** (`FOR UPDATE` + `uq_locker_active_assignment`).
 
 ---
 

@@ -1,6 +1,6 @@
 # Módulo 1 — Gestión de Servicios
 
-> **Estado**: Implementado en la rama `feature/fase-4-modulo-1-servicios` (Fase 4 — Módulo 1). Pendiente validación de CI en GitHub Actions y pruebas funcionales en navegador. Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) (PHP + MVC + SSR + PostgreSQL).
+> **Estado**: Implementado en Fase 4, verificado en CI e integrado en `main` (PR #2, `5468658`). Pendiente verificación E2E en navegador y dos nodos (Fase 5). Respeta la [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md) y la separación financiera (`member_services` independiente de `payments`).
 
 ---
 
