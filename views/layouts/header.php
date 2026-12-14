@@ -40,6 +40,9 @@ $flashMessages = Security::consumeFlashes();
                     <?php if (Auth::can('diet', 'index')): ?>
                         <a href="/index.php?controller=diet&amp;action=index" class="nav-link">Dietas</a>
                     <?php endif; ?>
+                    <?php if (Auth::can('access', 'index')): ?>
+                        <a href="/index.php?controller=access&amp;action=index" class="nav-link">Accesos</a>
+                    <?php endif; ?>
                     <?php if (Auth::can('user', 'index')): ?>
                         <a href="/index.php?controller=user&amp;action=index" class="nav-link">Usuarios</a>
                     <?php endif; ?>

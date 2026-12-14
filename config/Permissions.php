@@ -107,6 +107,13 @@ class Permissions
             'saveMeal' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
             'deleteMeal' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
         ],
+        'access' => [
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'create' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'checkIn' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'checkOut' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'byMember' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+        ],
     ];
 
     /**
