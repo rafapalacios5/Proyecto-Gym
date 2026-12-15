@@ -2,18 +2,29 @@
 -- Compatible con PostgreSQL 14+ (ejecutar con: psql -v ON_ERROR_STOP=1 -d gimnasio_db -f database/schema.sql)
 
 -- ============================================================================
--- 1. Tabla de Usuarios y Roles (ADR-005: admin, employee, instructor)
+-- 1. Tabla de Usuarios y Roles (ADR-005 actualizado: admin, employee)
 -- ============================================================================
 CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(120) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
-    role VARCHAR(20) NOT NULL CHECK (role IN ('admin', 'employee', 'instructor')),
+    role VARCHAR(20) NOT NULL CONSTRAINT chk_users_role CHECK (role IN ('admin', 'employee')),
     status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive')),
     last_login_at TIMESTAMP,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Respaldo auditable de cuentas con rol instructor retiradas (sin contraseñas ni credenciales)
+CREATE TABLE IF NOT EXISTS retired_instructor_users (
+    id SERIAL PRIMARY KEY,
+    original_user_id INTEGER NOT NULL UNIQUE,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(120) NOT NULL,
+    last_login_at TIMESTAMP,
+    original_created_at TIMESTAMP,
+    archived_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ============================================================================
@@ -30,11 +41,10 @@ CREATE TABLE IF NOT EXISTS members (
 );
 
 -- ============================================================================
--- 3. Tabla de Instructores (ADR-003)
+-- 3. Tabla de Instructores (ADR-003: entidad de negocio sin cuenta de acceso)
 -- ============================================================================
 CREATE TABLE IF NOT EXISTS instructors (
     id SERIAL PRIMARY KEY,
-    user_id INTEGER UNIQUE REFERENCES users(id) ON DELETE SET NULL,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
     phone VARCHAR(20),

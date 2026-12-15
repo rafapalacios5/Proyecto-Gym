@@ -25,7 +25,6 @@ Permitir crear, organizar, asignar y hacer seguimiento a rutinas de entrenamient
 | Rol | Rutinas (`workout_routines`) | Ejercicios de rutina (`routine_exercises`) |
 | :--- | :--- | :--- |
 | `admin` | CRUD completo, activar/finalizar | CRUD completo |
-| `instructor` | CRUD completo, activar/finalizar | CRUD completo |
 | `employee` | Lectura | Lectura |
 
 ---
@@ -139,7 +138,7 @@ Permitir crear, organizar, asignar y hacer seguimiento a rutinas de entrenamient
 
 | ID | Escenario | Resultado esperado |
 | :--- | :--- | :--- |
-| **CP-RUT-01** | Crear rutina válida con rol `instructor` | Guarda en `workout_routines` con `status = 'active'`. |
+| **CP-RUT-01** | Crear rutina válida con rol `admin` asignando instructor responsable | Guarda en `workout_routines` con `status = 'active'`. |
 | **CP-RUT-02** | Agregar ejercicio con `day_of_week = 8` o `sets = 0` o `rest_seconds = -10` | Rechaza con errores de validación sin insertar. |
 | **CP-RUT-03** | Consultar detalle `show` con ejercicios en varios días | Muestra ejercicios agrupados correctamente de Lunes (1) a Domingo (7) ordenados por `display_order`. |
 | **CP-RUT-04** | Finalizar rutina (`POST` + CSRF) | Cambia `status` a `finished` conservando todos sus ejercicios en historial. |

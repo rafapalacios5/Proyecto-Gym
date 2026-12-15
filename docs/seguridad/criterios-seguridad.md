@@ -51,30 +51,31 @@ Configurar antes de `session_start()`:
 - Regenerar el identificador de sesión (`session_regenerate_id(true)`) tras iniciar sesión y destruir sesión + cookie al cerrar sesión.
 - Definir timeout de inactividad razonable en servidor.
 
-### 2.3. Roles iniciales y matriz de permisos
+### 2.3. Roles definitivos y matriz de permisos (ADR-005 actualizado)
 
-Se proponen **3 roles iniciales** justificados por la operación real de un gimnasio:
+El sistema reconoce **exclusivamente 2 roles de acceso**:
 
-1. **`admin` (Administrador)**: control completo del sistema, configuración de catálogos (servicios, casilleros, productos, tipos de membresía, usuarios e instructores), ajustes de inventario y auditoría.
-2. **`employee` (Empleado / Recepción)**: operación diaria de atención al cliente (gestión de miembros, registro de pagos, contratación de servicios, asignación/liberación de casilleros, control de accesos y ventas de productos). No puede alterar precios de catálogo ni gestionar usuarios.
-3. **`instructor` (Instructor / Entrenador)**: gestión técnica de entrenamiento y seguimiento (clases, rutinas de ejercicios y planes alimenticios semanales), con consulta de lectura sobre miembros, servicios, casilleros, accesos y productos.
+1. **`admin` (Administrador)**: control completo del sistema (usuarios, instructores como entidad de negocio, clases y horarios, rutinas de ejercicios, planes alimenticios semanales, catálogos de servicios/casilleros/productos, ajustes de inventario y operación diaria).
+2. **`employee` (Empleado / Recepción)**: operación diaria de atención al cliente (gestión de miembros, registro y consulta de pagos, contratación de servicios, asignación/liberación de casilleros, control de accesos y ventas de productos, más consulta de lectura sobre clases, instructores, rutinas, dietas e inventario). No puede gestionar usuarios, instructores, clases, rutinas, dietas ni precios/ajustes de catálogo.
 
-| Módulo / Recurso | `admin` | `employee` | `instructor` |
-| :--- | :---: | :---: | :---: |
-| **Usuarios / Roles** | CRUD | — | — |
-| **Miembros** (`members`) | CRUD | CRUD | Lectura |
-| **Clases** (`classes`) | CRUD | Lectura | CRUD |
-| **Pagos** (`payments`) | Lectura / Crear | Lectura / Crear | — |
-| **Instructores** *(si ADR-003)* | CRUD | Lectura | Lectura |
-| **Servicios — Catálogo** (`services`) | CRUD / Activar | Lectura | Lectura |
-| **Servicios — Contratados** (`member_services`) | Lectura / Asignar / Estado | Lectura / Asignar / Estado | Lectura |
-| **Casilleros — Catálogo** (`lockers`) | CRUD / Mantenimiento | Lectura / Mantenimiento | Lectura |
-| **Casilleros — Asignaciones** (`locker_assignments`) | Asignar / Liberar / Historial | Asignar / Liberar / Historial | Lectura |
-| **Rutinas de ejercicios** (`workout_routines`, `routine_exercises`) | CRUD / Finalizar | Lectura | CRUD / Finalizar |
-| **Alimentación y dietas** (`diet_plans`, `diet_meals`) | CRUD / Finalizar | Lectura | CRUD / Finalizar |
-| **Accesos** (`access_logs`) | Check-in / Check-out / Historial | Check-in / Check-out / Historial | Lectura |
-| **Productos — Catálogo y stock** (`products`, `product_stock_movements`) | CRUD / Reposición / Ajuste | Lectura | Lectura |
-| **Productos — Ventas** (`product_sales`) | Registrar venta / Historial | Registrar venta / Historial | — |
+*(Los instructores se registran en `instructors` para asignarse a clases y rutinas, pero no tienen cuenta de usuario, contraseña ni acceso al sistema.)*
+
+| Módulo / Recurso | `admin` | `employee` |
+| :--- | :---: | :---: |
+| **Usuarios / Roles** (`users`) | CRUD / Estado | — |
+| **Miembros** (`members`) | CRUD | CRUD |
+| **Clases y horarios** (`classes`) | CRUD | Lectura |
+| **Pagos** (`payments`) | Lectura / Crear | Lectura / Crear |
+| **Instructores** (`instructors`) | CRUD / Activar | Lectura |
+| **Servicios — Catálogo** (`services`) | CRUD / Activar | Lectura |
+| **Servicios — Contratados** (`member_services`) | Lectura / Asignar / Estado | Lectura / Asignar / Estado |
+| **Casilleros — Catálogo** (`lockers`) | CRUD / Mantenimiento | Lectura / Mantenimiento |
+| **Casilleros — Asignaciones** (`locker_assignments`) | Asignar / Liberar / Historial | Asignar / Liberar / Historial |
+| **Rutinas de ejercicios** (`workout_routines`, `routine_exercises`) | CRUD / Finalizar | Lectura |
+| **Alimentación y dietas** (`diet_plans`, `diet_meals`) | CRUD / Finalizar | Lectura |
+| **Accesos** (`access_logs`) | Check-in / Check-out / Historial | Check-in / Check-out / Historial |
+| **Productos — Catálogo y stock** (`products`, `product_stock_movements`) | CRUD / Reposición / Ajuste | Lectura |
+| **Productos — Ventas** (`product_sales`) | Registrar venta / Historial | Registrar venta / Historial |
 
 ### 2.4. Autorización en el servidor
 - Toda acción del controlador debe validar **en el servidor** que existe sesión activa y que el rol del usuario está autorizado.

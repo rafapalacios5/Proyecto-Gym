@@ -22,10 +22,10 @@ final class RoutinePermissionsAndLabelsTest extends TestCase
             'deleteExercise',
         ];
 
-        // Admin e Instructor tienen CRUD completo de rutinas y ejercicios
+        // Solo Admin tiene CRUD completo de rutinas y ejercicios; rol instructor eliminado
         foreach ($allActions as $action) {
             self::assertTrue(Permissions::can('admin', 'routine', $action), "admin::$action");
-            self::assertTrue(Permissions::can('instructor', 'routine', $action), "instructor::$action");
+            self::assertFalse(Permissions::can('instructor', 'routine', $action), "instructor::$action");
         }
 
         // Employee tiene únicamente acceso de lectura (CP-RUT-05)

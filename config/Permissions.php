@@ -3,16 +3,16 @@
 declare(strict_types=1);
 
 /**
- * Matriz centralizada de autorización basada en roles (RBAC — ADR-005).
+ * Matriz centralizada de autorización basada en roles (RBAC — ADR-005 actualizado).
  *
- * Roles aprobados: admin, employee, instructor.
+ * Roles definitivos de acceso al sistema: admin y employee.
+ * Los instructores son entidades de negocio (tabla instructors) sin cuentas ni acceso al sistema.
  * Toda autorización debe ejecutarse en el servidor antes de procesar operaciones.
  */
 class Permissions
 {
     public const ROLE_ADMIN = 'admin';
     public const ROLE_EMPLOYEE = 'employee';
-    public const ROLE_INSTRUCTOR = 'instructor';
 
     /**
      * Matriz centralizada: controller => [action => roles permitidos].
@@ -21,7 +21,7 @@ class Permissions
      */
     private const MATRIX = [
         'member' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'create' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'store' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'edit' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
@@ -29,12 +29,12 @@ class Permissions
             'delete' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
         ],
         'class' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
-            'create' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'store' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'edit' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'update' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'delete' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'create' => [self::ROLE_ADMIN],
+            'store' => [self::ROLE_ADMIN],
+            'edit' => [self::ROLE_ADMIN],
+            'update' => [self::ROLE_ADMIN],
+            'delete' => [self::ROLE_ADMIN],
         ],
         'payment' => [
             'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
@@ -42,8 +42,8 @@ class Permissions
             'store' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
         ],
         'instructor' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
-            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'create' => [self::ROLE_ADMIN],
             'store' => [self::ROLE_ADMIN],
             'edit' => [self::ROLE_ADMIN],
@@ -60,19 +60,19 @@ class Permissions
             'toggleStatus' => [self::ROLE_ADMIN],
         ],
         'service' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'create' => [self::ROLE_ADMIN],
             'store' => [self::ROLE_ADMIN],
             'edit' => [self::ROLE_ADMIN],
             'update' => [self::ROLE_ADMIN],
             'toggleStatus' => [self::ROLE_ADMIN],
-            'assignments' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'assignments' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'assignForm' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'assignStore' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'updateAssignmentStatus' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
         ],
         'locker' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'create' => [self::ROLE_ADMIN],
             'store' => [self::ROLE_ADMIN],
             'edit' => [self::ROLE_ADMIN],
@@ -81,41 +81,41 @@ class Permissions
             'assignForm' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'assignStore' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'release' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
-            'history' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'history' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
         ],
         'routine' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
-            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
-            'create' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'store' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'edit' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'update' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'toggleStatus' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'addExercise' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'editExercise' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'updateExercise' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'deleteExercise' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'create' => [self::ROLE_ADMIN],
+            'store' => [self::ROLE_ADMIN],
+            'edit' => [self::ROLE_ADMIN],
+            'update' => [self::ROLE_ADMIN],
+            'toggleStatus' => [self::ROLE_ADMIN],
+            'addExercise' => [self::ROLE_ADMIN],
+            'editExercise' => [self::ROLE_ADMIN],
+            'updateExercise' => [self::ROLE_ADMIN],
+            'deleteExercise' => [self::ROLE_ADMIN],
         ],
         'diet' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
-            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
-            'create' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'store' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'edit' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'update' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'toggleStatus' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'saveMeal' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
-            'deleteMeal' => [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR],
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'create' => [self::ROLE_ADMIN],
+            'store' => [self::ROLE_ADMIN],
+            'edit' => [self::ROLE_ADMIN],
+            'update' => [self::ROLE_ADMIN],
+            'toggleStatus' => [self::ROLE_ADMIN],
+            'saveMeal' => [self::ROLE_ADMIN],
+            'deleteMeal' => [self::ROLE_ADMIN],
         ],
         'access' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'create' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'checkIn' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'checkOut' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
-            'byMember' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'byMember' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
         ],
         'product' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE, self::ROLE_INSTRUCTOR],
+            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
             'create' => [self::ROLE_ADMIN],
             'store' => [self::ROLE_ADMIN],
             'edit' => [self::ROLE_ADMIN],
@@ -140,12 +140,11 @@ class Permissions
         return [
             self::ROLE_ADMIN,
             self::ROLE_EMPLOYEE,
-            self::ROLE_INSTRUCTOR,
         ];
     }
 
     /**
-     * Verifica si un rol es válido según ADR-005.
+     * Verifica si un rol es válido (únicamente admin o employee).
      */
     public static function isValidRole(string $role): bool
     {
@@ -176,7 +175,6 @@ class Permissions
         $labels = [
             self::ROLE_ADMIN => 'Administrador',
             self::ROLE_EMPLOYEE => 'Empleado',
-            self::ROLE_INSTRUCTOR => 'Instructor',
         ];
 
         return $labels[$role] ?? 'Desconocido';

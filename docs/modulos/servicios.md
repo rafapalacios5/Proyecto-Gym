@@ -30,7 +30,6 @@ Permitir al gimnasio administrar un **catálogo de servicios adicionales** (ej. 
 | :--- | :--- | :--- |
 | `admin` | Lectura, creación, edición, activar/desactivar | Lectura, contratación, cambio de estado |
 | `employee` | Lectura | Lectura, contratación, cambio de estado |
-| `instructor` | Lectura | Lectura |
 
 *(Ver matriz completa en [Criterios de Seguridad](../seguridad/criterios-seguridad.md).)*
 
@@ -135,7 +134,7 @@ Permitir al gimnasio administrar un **catálogo de servicios adicionales** (ej. 
 | :--- | :--- | :--- |
 | **CP-SER-01** | Crear servicio con datos válidos (`POST` + CSRF + rol `admin`) | Inserta en `services` y redirige con mensaje de éxito. |
 | **CP-SER-02** | Crear servicio con nombre duplicado o `price = -5` o `duration_minutes = 0` | Rechaza con errores de validación sin insertar en BD. |
-| **CP-SER-03** | Intentar crear o editar servicio con rol `employee` o `instructor` | Servidor responde `HTTP 403 Forbidden`. |
+| **CP-SER-03** | Intentar crear o editar servicio con rol `employee` | Servidor responde `HTTP 403 Forbidden`. |
 | **CP-SER-04** | Asociar un servicio inactivo o a un miembro suspendido/inactivo | Servidor rechaza la contratación con mensaje controlado. |
 | **CP-SER-05** | Cambiar precio en catálogo después de una contratación | `member_services.price_applied` conserva el monto original. |
 | **CP-SER-06** | Consultar servicios contratados filtrando por `member_id` | Muestra solo las contrataciones de ese miembro con `JOIN` escapado contra XSS. |

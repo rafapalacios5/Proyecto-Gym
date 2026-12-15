@@ -80,22 +80,6 @@ require __DIR__ . '/../layouts/header.php';
     </div>
 
     <div class="form-group">
-        <label for="user_id">Cuenta de Usuario con Rol Instructor (opcional)</label>
-        <select id="user_id" name="user_id" class="<?php echo isset($errors['user_id']) ? 'error' : ''; ?>">
-            <option value="">Sin cuenta vinculada</option>
-            <?php foreach ($instructorUsers as $u): ?>
-                <option value="<?php echo Security::e($u['id']); ?>"
-                        <?php echo (string) ($formData['user_id'] ?? '') === (string) $u['id'] ? 'selected' : ''; ?>>
-                    <?php echo Security::e($u['full_name'] . ' (' . $u['email'] . ')'); ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-        <?php if (isset($errors['user_id'])): ?>
-            <span class="error-message"><?php echo Security::e($errors['user_id']); ?></span>
-        <?php endif; ?>
-    </div>
-
-    <div class="form-group">
         <label for="status">Estado <span aria-hidden="true">*</span></label>
         <select id="status" name="status" required class="<?php echo isset($errors['status']) ? 'error' : ''; ?>">
             <option value="active" <?php echo ($formData['status'] ?? '') === 'active' ? 'selected' : ''; ?>>Activo</option>

@@ -20,10 +20,10 @@ final class DietPermissionsAndLabelsTest extends TestCase
             'deleteMeal',
         ];
 
-        // Admin e Instructor tienen CRUD completo de planes alimenticios y comidas
+        // Solo Admin tiene CRUD completo de planes alimenticios y comidas; rol instructor eliminado
         foreach ($allActions as $action) {
             self::assertTrue(Permissions::can('admin', 'diet', $action), "admin::$action");
-            self::assertTrue(Permissions::can('instructor', 'diet', $action), "instructor::$action");
+            self::assertFalse(Permissions::can('instructor', 'diet', $action), "instructor::$action");
         }
 
         // Employee tiene únicamente acceso de lectura (CP-DIE-06)

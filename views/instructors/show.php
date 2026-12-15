@@ -27,9 +27,6 @@ require __DIR__ . '/../layouts/header.php';
                 <?php echo Security::e($instructor['status'] === 'active' ? 'Activo' : 'Inactivo'); ?>
             </span>
         </dd>
-
-        <dt>Cuenta de Usuario Vinculada</dt>
-        <dd><?php echo Security::e($instructor['linked_user_email'] ?? 'Sin cuenta vinculada'); ?></dd>
     </dl>
 
     <div class="form-actions">
@@ -41,7 +38,7 @@ require __DIR__ . '/../layouts/header.php';
     </div>
 </section>
 
-<h3>Clases Asignadas</h3>
+<h3>Clases y Horarios Asignados</h3>
 <div class="table-responsive">
     <table class="table">
         <thead>
@@ -66,6 +63,53 @@ require __DIR__ . '/../layouts/header.php';
                         <td><?php echo Security::e(substr((string) $cls['schedule_time'], 0, 5)); ?></td>
                         <td><?php echo Security::e($cls['schedule_days']); ?></td>
                         <td><?php echo Security::e($cls['capacity']); ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+
+<h3>Rutinas y Miembros Asignados</h3>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Rutina</th>
+                <th>Miembro</th>
+                <th>Nivel</th>
+                <th>Vigencia</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (empty($assignedRoutines)): ?>
+                <tr>
+                    <td colspan="6" class="text-center">Este instructor no tiene rutinas ni miembros asignados</td>
+                </tr>
+            <?php else: ?>
+                <?php foreach ($assignedRoutines as $routine): ?>
+                    <?php $isActive = ((string) $routine['status'] === 'active'); ?>
+                    <tr>
+                        <td><strong><?php echo Security::e($routine['name']); ?></strong></td>
+                        <td><?php echo Security::e($routine['member_name']); ?></td>
+                        <td><?php echo Security::e(WorkoutRoutine::levelLabel((string) $routine['level'])); ?></td>
+                        <td>
+                            <?php echo Security::e($routine['start_date']); ?>
+                            <?php if (!empty($routine['end_date'])): ?>
+                                &rarr; <?php echo Security::e($routine['end_date']); ?>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <span class="badge <?php echo $isActive ? 'badge-success' : 'badge-warning'; ?>">
+                                <?php echo Security::e(WorkoutRoutine::statusLabel((string) $routine['status'])); ?>
+                            </span>
+                        </td>
+                        <td class="actions-cell">
+                            <a href="/index.php?controller=routine&amp;action=show&amp;id=<?php echo Security::e($routine['id']); ?>"
+                               class="btn btn-sm btn-secondary">Ver Plan</a>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             <?php endif; ?>

@@ -38,17 +38,16 @@
 | `full_name` | `VARCHAR(100)` | `NOT NULL` |
 | `email` | `VARCHAR(120)` | `NOT NULL UNIQUE` |
 | `password_hash` | `VARCHAR(255)` | `NOT NULL` |
-| `role` | `VARCHAR(20)` | `NOT NULL CHECK (role IN ('admin', 'employee', 'instructor'))` |
+| `role` | `VARCHAR(20)` | `NOT NULL CONSTRAINT chk_users_role CHECK (role IN ('admin', 'employee'))` |
 | `status` | `VARCHAR(20)` | `NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive'))` |
 | `last_login_at` | `TIMESTAMP` | `NULL` |
 | `created_at` | `TIMESTAMP` | `NOT NULL DEFAULT CURRENT_TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` | `NOT NULL DEFAULT CURRENT_TIMESTAMP` |
 
-#### `instructors` *(Aprobada e implementada en Fase 3 — ADR-003)*
+#### `instructors` *(Entidad de negocio sin cuenta de usuario — ADR-003 / ADR-005 actualizado)*
 | Columna | Tipo | Restricciones |
 | :--- | :--- | :--- |
 | `id` | `SERIAL` | `PRIMARY KEY` |
-| `user_id` | `INTEGER` | `NULL UNIQUE REFERENCES users(id) ON DELETE SET NULL` |
 | `name` | `VARCHAR(100)` | `NOT NULL` |
 | `email` | `VARCHAR(100)` | `NOT NULL UNIQUE` |
 | `phone` | `VARCHAR(20)` | `NULL` |
@@ -56,6 +55,18 @@
 | `hire_date` | `DATE` | `NOT NULL DEFAULT CURRENT_DATE` |
 | `status` | `VARCHAR(20)` | `NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive'))` |
 | `created_at` | `TIMESTAMP` | `NOT NULL DEFAULT CURRENT_TIMESTAMP` |
+| `updated_at` | `TIMESTAMP` | `NOT NULL DEFAULT CURRENT_TIMESTAMP` |
+
+#### `retired_instructor_users` *(Respaldo auditable sin contraseñas de cuentas `instructor` retiradas)*
+| Columna | Tipo | Restricciones |
+| :--- | :--- | :--- |
+| `id` | `SERIAL` | `PRIMARY KEY` |
+| `original_user_id` | `INTEGER` | `NOT NULL UNIQUE` |
+| `full_name` | `VARCHAR(100)` | `NOT NULL` |
+| `email` | `VARCHAR(120)` | `NOT NULL` |
+| `last_login_at` | `TIMESTAMP` | `NULL` |
+| `original_created_at` | `TIMESTAMP` | `NULL` |
+| `archived_at` | `TIMESTAMP` | `NOT NULL DEFAULT CURRENT_TIMESTAMP` |
 
 ---
 

@@ -213,7 +213,7 @@ class UserController
 
         $role = (string) ($data['role'] ?? '');
         if (!Permissions::isValidRole($role)) {
-            $errors['role'] = 'Selecciona un rol válido (admin, employee o instructor).';
+            $errors['role'] = 'Selecciona un rol válido (admin o employee).';
         }
 
         $status = (string) ($data['status'] ?? '');

@@ -30,8 +30,7 @@ Administrar el catálogo de productos del gimnasio (suplementos, bebidas, indume
 | Rol | Catálogo y ajustes de stock (`products`, `product_stock_movements`) | Ventas (`product_sales`) |
 | :--- | :--- | :--- |
 | `admin` | CRUD completo, activar/desactivar, reposición/ajuste de stock | Registrar venta, consultar historial |
-| `employee` | Lectura de catálogo/inventario | Registrar venta, consultar historial |
-| `instructor` | Lectura de catálogo | Sin permiso de escritura |
+| `employee` | Lectura de catálogo/inventario y kardex | Registrar venta, consultar historial |
 
 ---
 
@@ -172,4 +171,4 @@ Administrar el catálogo de productos del gimnasio (suplementos, bebidas, indume
 | **CP-PRO-04** | Simular fallo intermedio durante la transacción de venta | `ROLLBACK` completo: ni el stock cambia ni queda venta huérfana. |
 | **CP-PRO-05** | Intentar vender producto `inactive` | Servidor rechaza la operación. |
 | **CP-PRO-06** | Intentar manipular el monto en el formulario POST | El servidor ignora montos externos y recalcula `unit_price * quantity` desde BD. |
-| **CP-PRO-07** | Intentar crear producto o ajustar stock con rol `employee` o `instructor` | Servidor responde `HTTP 403 Forbidden`. |
+| **CP-PRO-07** | Intentar crear producto o ajustar stock con rol `employee` | Servidor responde `HTTP 403 Forbidden`. |

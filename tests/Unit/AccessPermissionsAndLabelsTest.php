@@ -16,12 +16,10 @@ final class AccessPermissionsAndLabelsTest extends TestCase
             self::assertTrue(Permissions::can('employee', 'access', $action), "employee::$action");
         }
 
-        // Instructor solo lectura (CP-ACC-07)
-        self::assertTrue(Permissions::can('instructor', 'access', 'index'));
-        self::assertTrue(Permissions::can('instructor', 'access', 'byMember'));
-        self::assertFalse(Permissions::can('instructor', 'access', 'create'));
-        self::assertFalse(Permissions::can('instructor', 'access', 'checkIn'));
-        self::assertFalse(Permissions::can('instructor', 'access', 'checkOut'));
+        // Rol instructor eliminado: sin ningún permiso
+        foreach ($allActions as $action) {
+            self::assertFalse(Permissions::can('instructor', 'access', $action), "instructor::$action");
+        }
     }
 
     public function testAccessLogStatusLabels(): void

@@ -186,21 +186,4 @@ class User
 
         return (int) $stmt->fetchColumn();
     }
-
-    /**
-     * Obtiene usuarios activos con rol instructor para enlace opcional en instructores.
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    public function getActiveInstructorUsers(): array
-    {
-        $sql = "SELECT id, full_name, email
-                FROM users
-                WHERE role = 'instructor' AND status = 'active'
-                ORDER BY full_name ASC";
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute();
-
-        return $stmt->fetchAll();
-    }
 }

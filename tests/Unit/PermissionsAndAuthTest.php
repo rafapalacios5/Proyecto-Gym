@@ -11,42 +11,61 @@ final class PermissionsAndAuthTest extends TestCase
         $_SESSION = [];
     }
 
-    public function testOnlyThreeApprovedRolesAreValid(): void
+    public function testOnlyTwoApprovedRolesAreValid(): void
     {
-        self::assertSame(['admin', 'employee', 'instructor'], Permissions::allRoles());
+        self::assertSame(['admin', 'employee'], Permissions::allRoles());
         self::assertTrue(Permissions::isValidRole('admin'));
         self::assertTrue(Permissions::isValidRole('employee'));
-        self::assertTrue(Permissions::isValidRole('instructor'));
+        self::assertFalse(Permissions::isValidRole('instructor'));
         self::assertFalse(Permissions::isValidRole('member'));
         self::assertFalse(Permissions::isValidRole('superadmin'));
     }
 
-    public function testRolePermissionMatrixEnforcesSeparation(): void
+    public function testRolePermissionMatrixEnforcesTwoRoleSeparation(): void
     {
-        // Admin tiene control completo incluyendo usuarios e instructores
+        // Admin tiene control completo incluyendo usuarios, instructores, clases, rutinas y dietas
         self::assertTrue(Permissions::can('admin', 'user', 'index'));
         self::assertTrue(Permissions::can('admin', 'user', 'store'));
+        self::assertTrue(Permissions::can('admin', 'instructor', 'create'));
         self::assertTrue(Permissions::can('admin', 'instructor', 'deactivate'));
+        self::assertTrue(Permissions::can('admin', 'class', 'store'));
         self::assertTrue(Permissions::can('admin', 'payment', 'store'));
 
-        // Employee gestiona miembros y pagos, pero NO usuarios ni alta/baja de instructores ni CRUD de clases
+        // Employee gestiona operaciones cotidianas, pero NO usuarios, instructores ni clases
         self::assertTrue(Permissions::can('employee', 'member', 'store'));
         self::assertTrue(Permissions::can('employee', 'payment', 'store'));
         self::assertTrue(Permissions::can('employee', 'instructor', 'index'));
+        self::assertTrue(Permissions::can('employee', 'instructor', 'show'));
+        self::assertTrue(Permissions::can('employee', 'class', 'index'));
         self::assertFalse(Permissions::can('employee', 'user', 'index'));
+        self::assertFalse(Permissions::can('employee', 'user', 'store'));
         self::assertFalse(Permissions::can('employee', 'instructor', 'create'));
+        self::assertFalse(Permissions::can('employee', 'instructor', 'update'));
+        self::assertFalse(Permissions::can('employee', 'instructor', 'deactivate'));
+        self::assertFalse(Permissions::can('employee', 'class', 'create'));
         self::assertFalse(Permissions::can('employee', 'class', 'store'));
+        self::assertFalse(Permissions::can('employee', 'class', 'delete'));
 
-        // Instructor gestiona clases y consulta miembros/instructores, pero NO pagos ni usuarios
-        self::assertTrue(Permissions::can('instructor', 'class', 'store'));
-        self::assertTrue(Permissions::can('instructor', 'member', 'index'));
-        self::assertFalse(Permissions::can('instructor', 'member', 'delete'));
-        self::assertFalse(Permissions::can('instructor', 'payment', 'index'));
-        self::assertFalse(Permissions::can('instructor', 'payment', 'store'));
-        self::assertFalse(Permissions::can('instructor', 'user', 'index'));
+        // El rol instructor ya no existe ni posee permisos en ningún módulo
+        $controllers = [
+            'member',
+            'class',
+            'payment',
+            'instructor',
+            'user',
+            'service',
+            'locker',
+            'routine',
+            'diet',
+            'access',
+            'product',
+        ];
+        foreach ($controllers as $ctrl) {
+            self::assertFalse(Permissions::can('instructor', $ctrl, 'index'), "instructor::$ctrl::index");
+        }
     }
 
-    public function testAuthSessionLoginAndLogout(): void
+    public function testAuthSessionLoginLogoutAndRejectsInvalidRole(): void
     {
         self::assertFalse(Auth::check());
 
@@ -65,5 +84,24 @@ final class PermissionsAndAuthTest extends TestCase
         Auth::logout();
         self::assertFalse(Auth::check());
         self::assertNull(Auth::user());
+
+        // Sesión residual con rol instructor debe ser ignorada por Auth::user()
+        $_SESSION['auth_user'] = [
+            'id' => 99,
+            'full_name' => 'Legado',
+            'email' => 'legacy@gimnasio.local',
+            'role' => 'instructor',
+        ];
+        self::assertFalse(Auth::check());
+        self::assertNull(Auth::user());
+
+        // Auth::loginUser() debe rechazar roles no válidos
+        $this->expectException(DomainException::class);
+        Auth::loginUser([
+            'id' => 99,
+            'full_name' => 'Legado',
+            'email' => 'legacy@gimnasio.local',
+            'role' => 'instructor',
+        ]);
     }
 }

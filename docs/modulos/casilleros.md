@@ -27,7 +27,6 @@ Administrar el inventario físico de casilleros del gimnasio, su disponibilidad,
 | :--- | :--- | :--- |
 | `admin` | Lectura, creación, edición, marcar mantenimiento | Lectura, asignar, liberar, historial |
 | `employee` | Lectura, marcar mantenimiento | Lectura, asignar, liberar, historial |
-| `instructor` | Lectura | Lectura |
 
 ---
 
