@@ -32,9 +32,9 @@ final class LockerPermissionsAndLabelsTest extends TestCase
         self::assertFalse(Permissions::can('employee', 'locker', 'edit'));
         self::assertFalse(Permissions::can('employee', 'locker', 'update'));
 
-        // Instructor solo lectura sobre casilleros e historial
-        self::assertTrue(Permissions::can('instructor', 'locker', 'index'));
-        self::assertTrue(Permissions::can('instructor', 'locker', 'history'));
+        // Rol instructor ya no existe ni tiene acceso al módulo
+        self::assertFalse(Permissions::can('instructor', 'locker', 'index'));
+        self::assertFalse(Permissions::can('instructor', 'locker', 'history'));
         self::assertFalse(Permissions::can('instructor', 'locker', 'create'));
         self::assertFalse(Permissions::can('instructor', 'locker', 'toggleMaintenance'));
         self::assertFalse(Permissions::can('instructor', 'locker', 'assignStore'));

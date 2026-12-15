@@ -162,6 +162,8 @@ jobs:
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo4_dietas.sql
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo5_accesos.sql
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo6_productos.sql
+          psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_roles_admin_employee.sql
+          psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_roles_admin_employee.sql
 
       - name: Validar tablas, columnas ADR-003/ADR-004 y ausencia de duplicados
         env:
@@ -173,8 +175,8 @@ jobs:
           set -euo pipefail
           TABLES=$(psql -d test_gimnasio_db -tA -c \
             "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public';")
-          if [ "$TABLES" -lt 18 ]; then
-            echo "ERROR: Se esperaban al menos 18 tablas (base + Fase 3 + Módulos 1 a 6), encontradas: $TABLES"
+          if [ "$TABLES" -lt 19 ]; then
+            echo "ERROR: Se esperaban al menos 19 tablas (base + Fase 3 + Módulos 1 a 6 + respaldo roles), encontradas: $TABLES"
             exit 1
           fi
 
@@ -234,6 +236,20 @@ jobs:
             "SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'diet_plans' AND column_name = 'instructor_id';")
           if [ "$DIET_INST_COL" -ne 0 ]; then
             echo "ERROR: diet_plans no debe contener instructor_id según ADR-003."
+            exit 1
+          fi
+
+          INST_USER_COL=$(psql -d test_gimnasio_db -tA -c \
+            "SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'instructors' AND column_name = 'user_id';")
+          if [ "$INST_USER_COL" -ne 0 ]; then
+            echo "ERROR: instructors no debe contener user_id tras la migración a dos roles."
+            exit 1
+          fi
+
+          INSTRUCTOR_USERS=$(psql -d test_gimnasio_db -tA -c \
+            "SELECT COUNT(*) FROM users WHERE role = 'instructor';")
+          if [ "$INSTRUCTOR_USERS" -ne 0 ]; then
+            echo "ERROR: No deben existir cuentas con role = 'instructor' en users."
             exit 1
           fi
 

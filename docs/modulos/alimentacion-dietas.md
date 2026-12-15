@@ -32,7 +32,6 @@ Permitir registrar, organizar y consultar **planes de alimentación y dietas sem
 | Rol | Planes alimenticios (`diet_plans`) | Comidas semanales (`diet_meals`) |
 | :--- | :--- | :--- |
 | `admin` | CRUD completo, activar/finalizar | CRUD completo |
-| `instructor` | CRUD completo, activar/finalizar | CRUD completo |
 | `employee` | Lectura | Lectura |
 
 ---
@@ -142,7 +141,7 @@ Permitir registrar, organizar y consultar **planes de alimentación y dietas sem
 
 | ID | Escenario | Resultado esperado |
 | :--- | :--- | :--- |
-| **CP-DIE-01** | Crear plan alimenticio válido con rol `instructor` | Inserta en `diet_plans` con `status = 'active'`. |
+| **CP-DIE-01** | Crear plan alimenticio válido con rol `admin` | Inserta en `diet_plans` con `status = 'active'`. |
 | **CP-DIE-02** | Registrar comida con `meal_type` inválido (ej. `'brunch'`) o `day_of_week = 0` | Rechazado por validación de servidor sin modificar BD. |
 | **CP-DIE-03** | Guardar comida con `calories = -100` | Rechazado por validación y `CHECK (calories >= 0)`. |
 | **CP-DIE-04** | Guardar nuevamente el desayuno del Lunes en el mismo plan | Actualiza la celda existente sin violar `UNIQUE (diet_plan_id, day_of_week, meal_type)`. |

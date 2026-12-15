@@ -32,9 +32,9 @@ final class ServicePermissionsAndLabelsTest extends TestCase
         self::assertFalse(Permissions::can('employee', 'service', 'update'));
         self::assertFalse(Permissions::can('employee', 'service', 'toggleStatus'));
 
-        // Instructor solo lectura sobre catálogo y contrataciones
-        self::assertTrue(Permissions::can('instructor', 'service', 'index'));
-        self::assertTrue(Permissions::can('instructor', 'service', 'assignments'));
+        // Rol instructor ya no existe ni tiene acceso al módulo
+        self::assertFalse(Permissions::can('instructor', 'service', 'index'));
+        self::assertFalse(Permissions::can('instructor', 'service', 'assignments'));
         self::assertFalse(Permissions::can('instructor', 'service', 'create'));
         self::assertFalse(Permissions::can('instructor', 'service', 'assignStore'));
         self::assertFalse(Permissions::can('instructor', 'service', 'updateAssignmentStatus'));

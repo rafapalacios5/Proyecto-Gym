@@ -27,6 +27,7 @@ class Auth
             || !is_string($user['full_name'])
             || !is_string($user['email'])
             || !is_string($user['role'])
+            || !Permissions::isValidRole($user['role'])
         ) {
             return null;
         }
@@ -85,6 +86,11 @@ class Auth
      */
     public static function loginUser(array $user): void
     {
+        $role = (string) ($user['role'] ?? '');
+        if (!Permissions::isValidRole($role)) {
+            throw new DomainException('Rol de usuario no autorizado para acceder al sistema.');
+        }
+
         Security::startSession();
 
         if (session_status() === PHP_SESSION_ACTIVE) {
@@ -95,7 +101,7 @@ class Auth
             'id' => (int) $user['id'],
             'full_name' => (string) $user['full_name'],
             'email' => (string) $user['email'],
-            'role' => (string) $user['role'],
+            'role' => $role,
         ];
         $_SESSION['last_activity'] = time();
         Security::regenerateCsrfToken();

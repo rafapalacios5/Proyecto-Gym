@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 /**
- * Modelo de Instructor (completado según ADR-003).
+ * Modelo de Instructor (ADR-003 — entidad de negocio sin cuenta de acceso al sistema).
  *
- * Se relaciona con classes (y posteriormente con workout_routines).
- * No se relaciona con dietas según decisión aprobada.
+ * Se relaciona con classes y workout_routines (miembros asignados).
+ * No se relaciona con dietas ni con cuentas de usuarios según decisiones aprobadas.
  */
 class Instructor
 {
@@ -18,19 +18,19 @@ class Instructor
     }
 
     /**
-     * Obtiene todos los instructores con conteo de clases asignadas.
+     * Obtiene todos los instructores con conteo de clases y rutinas asignadas.
      *
      * @return array<int, array<string, mixed>>
      */
     public function getAll(): array
     {
         $sql = 'SELECT i.*,
-                       u.email AS linked_user_email,
-                       COUNT(c.id) AS classes_count
+                       COUNT(DISTINCT c.id) AS classes_count,
+                       COUNT(DISTINCT wr.id) AS routines_count
                 FROM instructors i
-                LEFT JOIN users u ON i.user_id = u.id
                 LEFT JOIN classes c ON c.instructor_id = i.id
-                GROUP BY i.id, u.email
+                LEFT JOIN workout_routines wr ON wr.instructor_id = i.id
+                GROUP BY i.id
                 ORDER BY i.status ASC, i.name ASC, i.id DESC';
         $stmt = $this->db->prepare($sql);
         $stmt->execute();
@@ -39,7 +39,7 @@ class Instructor
     }
 
     /**
-     * Obtiene únicamente los instructores activos (para formularios de asignación).
+     * Obtiene únicamente los instructores activos (para asignación en clases y rutinas).
      *
      * @return array<int, array<string, mixed>>
      */
@@ -62,10 +62,7 @@ class Instructor
      */
     public function getById(int $id)
     {
-        $sql = 'SELECT i.*, u.email AS linked_user_email
-                FROM instructors i
-                LEFT JOIN users u ON i.user_id = u.id
-                WHERE i.id = :id';
+        $sql = 'SELECT * FROM instructors WHERE id = :id';
         $stmt = $this->db->prepare($sql);
         $stmt->execute(['id' => $id]);
 
@@ -76,7 +73,6 @@ class Instructor
      * Crea un nuevo instructor en PostgreSQL.
      *
      * @param array{
-     *     user_id: ?int,
      *     name: string,
      *     email: string,
      *     phone: ?string,
@@ -86,15 +82,16 @@ class Instructor
      */
     public function create(array $data): int
     {
-        $sql = 'INSERT INTO instructors (user_id, name, email, phone, specialization, hire_date)
-                VALUES (:user_id, :name, :email, :phone, :specialization, :hire_date)';
+        $sql = 'INSERT INTO instructors (name, email, phone, specialization, hire_date)
+                VALUES (:name, :email, :phone, :specialization, :hire_date)';
         $stmt = $this->db->prepare($sql);
         $stmt->execute([
-            'user_id' => $data['user_id'],
             'name' => $data['name'],
             'email' => strtolower($data['email']),
-            'phone' => $data['phone'] !== '' ? $data['phone'] : null,
-            'specialization' => $data['specialization'] !== '' ? $data['specialization'] : null,
+            'phone' => ($data['phone'] !== null && $data['phone'] !== '') ? $data['phone'] : null,
+            'specialization' => ($data['specialization'] !== null && $data['specialization'] !== '')
+                ? $data['specialization']
+                : null,
             'hire_date' => $data['hire_date'],
         ]);
 
@@ -105,7 +102,6 @@ class Instructor
      * Actualiza un instructor existente.
      *
      * @param array{
-     *     user_id: ?int,
      *     name: string,
      *     email: string,
      *     phone: ?string,
@@ -117,8 +113,7 @@ class Instructor
     public function update(int $id, array $data): bool
     {
         $sql = 'UPDATE instructors
-                SET user_id = :user_id,
-                    name = :name,
+                SET name = :name,
                     email = :email,
                     phone = :phone,
                     specialization = :specialization,
@@ -130,11 +125,12 @@ class Instructor
 
         return $stmt->execute([
             'id' => $id,
-            'user_id' => $data['user_id'],
             'name' => $data['name'],
             'email' => strtolower($data['email']),
-            'phone' => $data['phone'] !== '' ? $data['phone'] : null,
-            'specialization' => $data['specialization'] !== '' ? $data['specialization'] : null,
+            'phone' => ($data['phone'] !== null && $data['phone'] !== '') ? $data['phone'] : null,
+            'specialization' => ($data['specialization'] !== null && $data['specialization'] !== '')
+                ? $data['specialization']
+                : null,
             'hire_date' => $data['hire_date'],
             'status' => $data['status'],
         ]);
@@ -164,25 +160,6 @@ class Instructor
     {
         $sql = 'SELECT COUNT(*) FROM instructors WHERE LOWER(email) = LOWER(:email)';
         $params = ['email' => $email];
-
-        if ($excludeId !== null) {
-            $sql .= ' AND id <> :exclude_id';
-            $params['exclude_id'] = $excludeId;
-        }
-
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute($params);
-
-        return (int) $stmt->fetchColumn() > 0;
-    }
-
-    /**
-     * Verifica si un user_id ya está vinculado a otro instructor.
-     */
-    public function userIdLinked(int $userId, ?int $excludeId = null): bool
-    {
-        $sql = 'SELECT COUNT(*) FROM instructors WHERE user_id = :user_id';
-        $params = ['user_id' => $userId];
 
         if ($excludeId !== null) {
             $sql .= ' AND id <> :exclude_id';

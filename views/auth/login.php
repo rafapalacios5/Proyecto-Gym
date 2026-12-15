@@ -41,7 +41,7 @@ require __DIR__ . '/../layouts/header.php';
         <?php echo Security::csrfField(); ?>
 
         <h2 id="login-heading">Iniciar Sesión</h2>
-        <p class="form-hint">Ingresa con tu cuenta autorizada (Administrador, Empleado o Instructor).</p>
+        <p class="form-hint">Ingresa con tu cuenta autorizada (Administrador o Empleado).</p>
 
         <?php if (isset($errors['credentials'])): ?>
             <div class="alert alert-error" role="alert">

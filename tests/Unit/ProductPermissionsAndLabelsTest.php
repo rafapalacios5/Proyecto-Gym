@@ -37,10 +37,9 @@ final class ProductPermissionsAndLabelsTest extends TestCase
             self::assertFalse(Permissions::can('employee', 'product', $deniedAction), "employee::$deniedAction");
         }
 
-        // Instructor solo lectura sobre catálogo
-        self::assertTrue(Permissions::can('instructor', 'product', 'index'));
-        foreach (array_diff($allActions, ['index']) as $deniedAction) {
-            self::assertFalse(Permissions::can('instructor', 'product', $deniedAction), "instructor::$deniedAction");
+        // Rol instructor eliminado: sin acceso al catálogo ni operaciones
+        foreach ($allActions as $action) {
+            self::assertFalse(Permissions::can('instructor', 'product', $action), "instructor::$action");
         }
     }
 

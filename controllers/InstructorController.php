@@ -3,22 +3,22 @@
 declare(strict_types=1);
 
 /**
- * Controlador de Instructores (completado según ADR-003).
+ * Controlador de Instructores (ADR-003 — gestionado exclusivamente por admin, sin cuentas de usuario).
  */
 class InstructorController
 {
     private Instructor $instructorModel;
     private ClassModel $classModel;
-    private User $userModel;
+    private WorkoutRoutine $routineModel;
 
     public function __construct(
         ?Instructor $instructorModel = null,
         ?ClassModel $classModel = null,
-        ?User $userModel = null
+        ?WorkoutRoutine $routineModel = null
     ) {
         $this->instructorModel = $instructorModel ?? new Instructor();
         $this->classModel = $classModel ?? new ClassModel();
-        $this->userModel = $userModel ?? new User();
+        $this->routineModel = $routineModel ?? new WorkoutRoutine();
     }
 
     /**
@@ -32,7 +32,7 @@ class InstructorController
     }
 
     /**
-     * Consulta individual de un instructor y sus clases asignadas.
+     * Consulta individual de un instructor, sus clases/horarios y sus rutinas/miembros asignados.
      */
     public function show(): void
     {
@@ -51,6 +51,7 @@ class InstructorController
         }
 
         $assignedClasses = $this->classModel->getByInstructorId($id);
+        $assignedRoutines = $this->routineModel->getAll(null, null, $id);
         require __DIR__ . '/../views/instructors/show.php';
     }
 
@@ -60,10 +61,8 @@ class InstructorController
     public function create(): void
     {
         Auth::requirePermission('instructor', 'create');
-        $instructorUsers = $this->userModel->getActiveInstructorUsers();
         $errors = [];
         $formData = [
-            'user_id' => '',
             'name' => '',
             'email' => '',
             'phone' => '',
@@ -82,7 +81,6 @@ class InstructorController
         Security::requirePostAndCsrf();
 
         $formData = [
-            'user_id' => Validator::trimmedString($_POST['user_id'] ?? ''),
             'name' => Validator::trimmedString($_POST['name'] ?? ''),
             'email' => strtolower(Validator::trimmedString($_POST['email'] ?? '')),
             'phone' => Validator::trimmedString($_POST['phone'] ?? ''),
@@ -98,7 +96,6 @@ class InstructorController
             Security::redirect('/index.php?controller=instructor&action=index');
         }
 
-        $instructorUsers = $this->userModel->getActiveInstructorUsers();
         require __DIR__ . '/../views/instructors/create.php';
     }
 
@@ -121,11 +118,9 @@ class InstructorController
             Security::redirect('/index.php?controller=instructor&action=index');
         }
 
-        $instructorUsers = $this->userModel->getActiveInstructorUsers();
         $errors = [];
         $formData = [
             'id' => (int) $instructor['id'],
-            'user_id' => isset($instructor['user_id']) ? (string) $instructor['user_id'] : '',
             'name' => (string) $instructor['name'],
             'email' => (string) $instructor['email'],
             'phone' => (string) ($instructor['phone'] ?? ''),
@@ -158,7 +153,6 @@ class InstructorController
 
         $formData = [
             'id' => $id,
-            'user_id' => Validator::trimmedString($_POST['user_id'] ?? ''),
             'name' => Validator::trimmedString($_POST['name'] ?? ''),
             'email' => strtolower(Validator::trimmedString($_POST['email'] ?? '')),
             'phone' => Validator::trimmedString($_POST['phone'] ?? ''),
@@ -175,12 +169,11 @@ class InstructorController
             Security::redirect('/index.php?controller=instructor&action=index');
         }
 
-        $instructorUsers = $this->userModel->getActiveInstructorUsers();
         require __DIR__ . '/../views/instructors/edit.php';
     }
 
     /**
-     * Desactiva lógicamente a un instructor (POST + CSRF) preservando historial de clases.
+     * Desactiva lógicamente a un instructor (POST + CSRF) preservando historial de clases y rutinas.
      */
     public function deactivate(): void
     {
@@ -222,7 +215,6 @@ class InstructorController
      *
      * @param array<string, mixed> $data
      * @return array{0: array<string, string>, 1: ?array{
-     *     user_id: ?int,
      *     name: string,
      *     email: string,
      *     phone: ?string,
@@ -262,24 +254,6 @@ class InstructorController
             $errors['hire_date'] = 'La fecha de contratación es requerida (YYYY-MM-DD).';
         }
 
-        $userId = null;
-        $rawUserId = (string) ($data['user_id'] ?? '');
-        if ($rawUserId !== '') {
-            $parsedUserId = Validator::positiveInt($rawUserId);
-            if ($parsedUserId === null) {
-                $errors['user_id'] = 'El usuario vinculado no es válido.';
-            } else {
-                $userRecord = $this->userModel->getById($parsedUserId);
-                if (!is_array($userRecord) || ($userRecord['role'] ?? '') !== Permissions::ROLE_INSTRUCTOR) {
-                    $errors['user_id'] = 'Solo puede vincularse un usuario con rol instructor.';
-                } elseif ($this->instructorModel->userIdLinked($parsedUserId, $excludeId)) {
-                    $errors['user_id'] = 'Ese usuario ya está vinculado a otro instructor.';
-                } else {
-                    $userId = $parsedUserId;
-                }
-            }
-        }
-
         $status = 'active';
         if ($requireStatus) {
             $status = (string) ($data['status'] ?? '');
@@ -295,11 +269,10 @@ class InstructorController
         return [
             [],
             [
-                'user_id' => $userId,
                 'name' => $name,
                 'email' => $email,
-                'phone' => $phone,
-                'specialization' => $specialization,
+                'phone' => $phone !== '' ? $phone : null,
+                'specialization' => $specialization !== '' ? $specialization : null,
                 'hire_date' => $hireDate,
                 'status' => $status,
             ],

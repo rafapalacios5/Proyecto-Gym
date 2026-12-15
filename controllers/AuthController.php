@@ -53,6 +53,7 @@ class AuthController
             if (
                 is_array($user)
                 && ($user['status'] ?? '') === 'active'
+                && Permissions::isValidRole((string) ($user['role'] ?? ''))
                 && isset($user['password_hash'])
                 && is_string($user['password_hash'])
                 && password_verify($password, $user['password_hash'])

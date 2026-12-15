@@ -39,7 +39,6 @@ final class DatabaseSchemaIntegrationTest extends TestCase
         $classModel = new ClassModel($pdo);
 
         $instructorId = $instructorModel->create([
-            'user_id' => null,
             'name' => 'Instructor Prueba',
             'email' => 'instructor.prueba@gimnasio.local',
             'phone' => '0991112222',

@@ -44,7 +44,6 @@ final class RoutineModuleIntegrationTest extends TestCase
         ]);
 
         $instructorId = $instructorModel->create([
-            'user_id' => null,
             'name' => 'Entrenador Rutina Test',
             'email' => 'entrenador.rutina@gimnasio.local',
             'phone' => '0995556666',

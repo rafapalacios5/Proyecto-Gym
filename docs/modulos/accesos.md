@@ -26,7 +26,6 @@ Controlar y auditar el ingreso y salida de los miembros al gimnasio, validando a
 | :--- | :--- | :--- |
 | `admin` | Registrar entrada, registrar salida | Lectura completa y filtros |
 | `employee` | Registrar entrada, registrar salida | Lectura completa y filtros |
-| `instructor` | Sin permiso de escritura | Lectura |
 
 ---
 
@@ -153,4 +152,4 @@ Por ello, se documentan las dos alternativas técnicas para determinar la vigenc
 | **CP-ACC-04** | Check-out sobre un acceso `allowed` abierto | Actualiza `exit_at >= entry_at`. |
 | **CP-ACC-05** | Intentar check-out sobre un acceso `denied` o ya cerrado | Servidor rechaza con mensaje controlado sin alterar el registro. |
 | **CP-ACC-06** | Consultar historial filtrado por `member_id` y por estado `denied` | Muestra únicamente los registros coincidentes con salidas escapadas. |
-| **CP-ACC-07** | Intentar `checkIn` o `checkOut` con rol `instructor` o sin CSRF | Servidor responde `HTTP 403 Forbidden`. |
+| **CP-ACC-07** | Intentar `checkIn` o `checkOut` sin autenticación o sin CSRF | Servidor redirige a login o responde `HTTP 403 Forbidden`. |

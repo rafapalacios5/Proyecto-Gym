@@ -48,14 +48,14 @@ Este documento registra las decisiones técnicas vinculantes del proyecto y su e
 
 ---
 
-## ADR-005 — Autenticación, sesiones seguras y tres roles iniciales
+## ADR-005 — Autenticación, sesiones seguras y dos roles definitivos
 
-- **Estado**: **Aprobada e Implementada (Fase 3)**
-- **Decisión**: Implementar `users`, sesiones PHP seguras (`HttpOnly`, `SameSite=Lax`, `Secure` en HTTPS, `session_regenerate_id(true)`), `password_hash()`/`password_verify()`, `AuthController`, `UserController` y matriz centralizada en `config/Permissions.php` con los 3 roles aprobados:
-  - `admin`
-  - `employee`
-  - `instructor`
-- **Alcance**: No se implementa rol `member` en esta fase. Toda autorización se valida en el servidor.
+- **Estado**: **Actualizada e Implementada (Post-Fase 4)**
+- **Decisión**: Implementar `users`, sesiones PHP seguras (`HttpOnly`, `SameSite=Lax`, `Secure` en HTTPS, `session_regenerate_id(true)`), `password_hash()`/`password_verify()`, `AuthController`, `UserController` y matriz centralizada en `config/Permissions.php` con **exclusivamente 2 roles de acceso al sistema**:
+  - `admin` (Administrador: acceso completo, usuarios, instructores, clases, horarios, rutinas, dietas, catálogos y operación).
+  - `employee` (Empleado: atención diaria — miembros, pagos, contratación de servicios, casilleros, accesos y ventas de productos).
+- **Retiro del rol `instructor`**: Los instructores se conservan únicamente como registros de negocio en `instructors` (relacionados con `classes` y `workout_routines`), sin cuenta de usuario (`instructors.user_id` eliminada), sin contraseña y sin acceso al sistema. Las cuentas previas con `role = 'instructor'` se respaldan de forma auditable sin contraseñas en `retired_instructor_users` antes de su eliminación de `users`.
+- **Alcance**: No existen roles `instructor` ni `member` para autenticación. Toda autorización se valida en el servidor.
 
 ---
 

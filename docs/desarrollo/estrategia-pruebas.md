@@ -47,8 +47,8 @@ Cada incremento debe pasar las siguientes pruebas de seguridad:
 - **Métodos HTTP**: invocar `delete`, `store`, `update`, `release`, `checkIn`, `saleStore` mediante `GET` -> respuesta `HTTP 405`.
 - **Control de acceso (RBAC)**:
   - Usuario no autenticado intentando abrir cualquier módulo -> redirección a login.
-  - Rol `employee` intentando crear servicio/producto o editar rutina/dieta -> `HTTP 403`.
-  - Rol `instructor` intentando registrar venta o acceso -> `HTTP 403`.
+  - Rol `employee` intentando gestionar usuarios, instructores, clases, rutinas, dietas o catálogo/stock -> `HTTP 403`.
+  - Intento de autenticación o autorización con rol eliminado (`instructor`) -> rechazado en login y sesión (`Permissions::isValidRole('instructor') === false`).
 - **Manejo de errores**: forzar ID inexistente o parámetro inválido (`?id=abc`) -> respuesta controlada (`400`/`404`) sin filtrar `PDOException` ni rutas internas.
 
 ### Nivel 5 — Pruebas Funcionales End-to-End en Dos Nodos (Arquitectura A)

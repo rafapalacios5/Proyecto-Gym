@@ -48,7 +48,7 @@ El orden propuesto de 10 pasos es sólido y se respeta íntegramente, destacando
   - Front Controller (`public/index.php`) con lista blanca de controladores/acciones, manejo global de `Throwable` y corrección del XSS reflejado en `$action`.
   - Helper centralizado de escape `e()` y utilidades de CSRF (`csrf_token()`, verificación `hash_equals()`).
   - Migración de `delete()` en Miembros y Clases de `GET` a `POST` + CSRF y verificación de `REQUEST_METHOD === 'POST'` en `store`/`update`.
-  - Autenticación con tabla `users`, sesiones seguras y verificación de roles (`admin`, `employee`, `instructor`) en servidor.
+  - Autenticación con tabla `users`, sesiones seguras y verificación de roles (`admin`, `employee` tras actualización de ADR-005) en servidor.
   - Corrección de validaciones faltantes en Miembros, Clases y Pagos, corrección de semilla idempotente en `classes` y resolución de ADR-003 (Instructores).
 - **Verificación independiente**: Pruebas de login/logout, RBAC (`403`), CSRF (`403`), método `GET` en `delete` (`405`), XSS bloqueado y regresión completa de Miembros, Clases y Pagos.
 

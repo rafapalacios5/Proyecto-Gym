@@ -42,7 +42,7 @@ Antes de crear, editar o eliminar cualquier archivo de código o configuración,
 - Mantener scripts SQL **idempotentes** verificados con `psql -v ON_ERROR_STOP=1`.
 
 ### Seguridad
-- Validar siempre en servidor, escapar toda salida dinámica con `htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`, proteger formularios `POST` con CSRF y comprobar roles en servidor.
+- Validar siempre en servidor, escapar toda salida dinámica con `htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`, proteger formularios `POST` con CSRF y comprobar roles en servidor (**roles definitivos: `admin` y `employee`**; los instructores son registros de negocio sin cuenta ni acceso al sistema).
 - **Prohibido** usar `GET` para eliminaciones o cambios de estado, guardar secretos en Git o mostrar excepciones internas (`$e->getMessage()`) al usuario.
 - Consultar detalle completo en [docs/seguridad/criterios-seguridad.md](./docs/seguridad/criterios-seguridad.md).
 
