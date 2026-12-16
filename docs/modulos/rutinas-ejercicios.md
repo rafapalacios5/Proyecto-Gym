@@ -52,9 +52,8 @@ Permitir crear, organizar, asignar y hacer seguimiento a rutinas de entrenamient
 1. **Asignación a miembro válido**: toda rutina debe asociarse a un miembro existente en `members` (para rutinas nuevas, el miembro debe estar `active`).
 2. **Organización semanal estructurada**: cada ejercicio pertenece a un día de la semana (`1` = Lunes .. `7` = Domingo) y posee un orden de ejecución (`display_order`).
 3. **Control de ciclo de vida**: una rutina `finished` puede consultarse como historial; al editar o agregar ejercicios se debe validar si la rutina está `active` (o reactivarla explícitamente).
-4. **Integración con Instructores (sujeta a ADR-003)**:
-   - Si se aprueba completar `instructors`, `workout_routines.instructor_id` referenciará `instructors(id) ON DELETE SET NULL` permitiendo asignar un entrenador responsable.
-   - Si no se implementa `instructors`, la columna permanecerá omitida o reemplazada por texto opcional / usuario creador.
+4. **Integración con Instructores (ADR-003 implementado)**:
+   - `workout_routines.instructor_id` referencia `instructors(id) ON DELETE SET NULL`, permitiendo asignar un instructor registrado como responsable de negocio (los instructores no tienen cuenta ni acceso al sistema).
 5. **Consistencia de fechas**: si se indica `end_date`, debe cumplir `end_date >= start_date`.
 
 ---
@@ -84,7 +83,7 @@ Permitir crear, organizar, asignar y hacer seguimiento a rutinas de entrenamient
 ## 7. Relaciones con módulos existentes
 
 - **`members`**: relación `1:N` hacia `workout_routines(member_id)` (`ON DELETE RESTRICT`).
-- **`instructors`** *(condicional a ADR-003)*: relación `1:N` opcional hacia `workout_routines(instructor_id)` (`ON DELETE SET NULL`).
+- **`instructors`** *(ADR-003)*: relación `1:N` opcional hacia `workout_routines(instructor_id)` (`ON DELETE SET NULL`).
 
 ---
 
@@ -127,10 +126,10 @@ Permitir crear, organizar, asignar y hacer seguimiento a rutinas de entrenamient
 
 ## 10. Casos de uso principales
 
-1. **CU-RUT-01**: El instructor crea una rutina "Hipertrofia 4 días" para un miembro activo.
-2. **CU-RUT-02**: El instructor añade ejercicios al Lunes (Press banca: 4 series, 8–10 reps, 90 s descanso) y al Miércoles (Sentadilla: 4 series, 10 reps, 120 s descanso).
-3. **CU-RUT-03**: El empleado o instructor consulta la vista semanal de la rutina del miembro.
-4. **CU-RUT-04**: El instructor finaliza la rutina al concluir el ciclo y crea una nueva rutina activa.
+1. **CU-RUT-01**: El administrador crea una rutina "Hipertrofia 4 días" para un miembro activo y asigna un instructor responsable.
+2. **CU-RUT-02**: El administrador añade ejercicios al Lunes (Press banca: 4 series, 8–10 reps, 90 s descanso) y al Miércoles (Sentadilla: 4 series, 10 reps, 120 s descanso).
+3. **CU-RUT-03**: El administrador consulta la vista semanal de la rutina del miembro.
+4. **CU-RUT-04**: El administrador finaliza la rutina al concluir el ciclo y crea una nueva rutina activa.
 
 ---
 

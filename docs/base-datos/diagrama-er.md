@@ -1,8 +1,8 @@
-# Diagrama Entidad-Relación (Modelo Actual + Propuesto)
+# Diagrama Entidad-Relación y Reglas de Datos (PostgreSQL 14+)
 
-Este diagrama consolidado en Mermaid representa las **6 tablas implementadas hasta la Fase 3** (`users`, `members`, `instructors`, `classes`, `membership_types`, `payments`) y las **11 tablas propuestas** para los seis módulos nuevos de la Fase 4, manteniendo compatibilidad total con PostgreSQL.
+Este documento representa el esquema real implementado en `database/schema.sql` y las migraciones idempotentes de `database/migrations/` (**19 tablas**), junto con las políticas de integridad y consistencia transaccional del proyecto.
 
-> **Nota**: Las tablas de los 6 módulos de ampliación pertenecen al diseño aprobado y aún no están aplicadas en `database/schema.sql`. Conforme a ADR-003, `instructors` se relaciona con `classes` y `workout_routines`, y **no** con `diet_plans`.
+> **Decisiones vigentes**: Conforme a **ADR-003** y **ADR-005**, `instructors` es una entidad de negocio sin cuenta de acceso (sin columna `user_id`), relacionada con `classes` y `workout_routines`, y **no** con `diet_plans`. Las cuentas previas con rol `instructor` se respaldan sin contraseñas en `retired_instructor_users`. Conforme a **ADR-008**, `payments`, `member_services` y `product_sales` se mantienen financieramente separadas.
 
 ```mermaid
 erDiagram
@@ -15,11 +15,21 @@ erDiagram
         varchar status
         timestamp last_login_at
         timestamp created_at
+        timestamp updated_at
+    }
+
+    RETIRED_INSTRUCTOR_USERS {
+        serial id PK
+        integer original_user_id UK
+        varchar full_name
+        varchar email
+        timestamp last_login_at
+        timestamp original_created_at
+        timestamp archived_at
     }
 
     INSTRUCTORS {
         serial id PK
-        integer user_id FK
         varchar name
         varchar email UK
         varchar phone
@@ -27,6 +37,7 @@ erDiagram
         date hire_date
         varchar status
         timestamp created_at
+        timestamp updated_at
     }
 
     MEMBERS {
@@ -80,6 +91,7 @@ erDiagram
         integer duration_minutes
         varchar status
         timestamp created_at
+        timestamp updated_at
     }
 
     MEMBER_SERVICES {
@@ -102,6 +114,7 @@ erDiagram
         varchar status
         text notes
         timestamp created_at
+        timestamp updated_at
     }
 
     LOCKER_ASSIGNMENTS {
@@ -127,7 +140,9 @@ erDiagram
         date end_date
         varchar status
         text notes
+        varchar image_url
         timestamp created_at
+        timestamp updated_at
     }
 
     ROUTINE_EXERCISES {
@@ -152,7 +167,9 @@ erDiagram
         date end_date
         varchar status
         text notes
+        varchar image_url
         timestamp created_at
+        timestamp updated_at
     }
 
     DIET_MEALS {
@@ -188,7 +205,9 @@ erDiagram
         integer stock
         integer min_stock
         varchar status
+        varchar image_url
         timestamp created_at
+        timestamp updated_at
     }
 
     PRODUCT_SALES {
@@ -217,7 +236,6 @@ erDiagram
         timestamp created_at
     }
 
-    USERS ||--o| INSTRUCTORS : "asocia opcionalmente"
     INSTRUCTORS ||--o{ CLASSES : "imparte (ADR-003)"
     INSTRUCTORS ||--o{ WORKOUT_ROUTINES : "supervisa (ADR-003)"
 
@@ -250,23 +268,41 @@ erDiagram
 
 ---
 
-## Mapa rápido de trazabilidad
+## Mapa de tablas implementadas (`database/schema.sql`)
 
-| Bloque | Tablas | Estado |
+| Bloque | Tablas (19 en total) |
+| :--- | :--- |
+| **Base y Seguridad** | `users` (`role IN ('admin', 'employee')`), `retired_instructor_users`, `members`, `instructors`, `classes`, `membership_types`, `payments` |
+| **Módulo 1 — Servicios** | `services`, `member_services` |
+| **Módulo 2 — Casilleros** | `lockers`, `locker_assignments` *(índice único parcial `uq_locker_active_assignment`)* |
+| **Módulo 3 — Rutinas** | `workout_routines`, `routine_exercises` |
+| **Módulo 4 — Dietas** | `diet_plans`, `diet_meals` *(clave única `uq_diet_meals_plan_day_type`)* |
+| **Módulo 5 — Accesos** | `access_logs` *(coherencia `allowed`/`denied` y `exit_at >= entry_at`)* |
+| **Módulo 6 — Productos** | `products`, `product_sales`, `product_stock_movements` |
+
+---
+
+## Políticas de eliminación e integridad
+
+| Tipo de entidad | Política aplicada | Motivo |
 | :--- | :--- | :--- |
-| **Existentes (base + Fase 3)** | `members`, `classes`, `membership_types`, `payments` | Implementadas y verificadas en `database/schema.sql` (incluyendo `classes.instructor_id` ADR-003 y `payments.coverage_start_date`/`coverage_end_date` ADR-004). |
-| **Seguridad / Soporte (Fase 3)** | `users`, `instructors` | Implementadas y verificadas en `database/schema.sql` (ADR-003 / ADR-005). |
-| **Módulo 1 — Servicios** | `services`, `member_services` | Propuestas. |
-| **Módulo 2 — Casilleros** | `lockers`, `locker_assignments` | Propuestas. |
-| **Módulo 3 — Rutinas** | `workout_routines`, `routine_exercises` | Propuestas. |
-| **Módulo 4 — Dietas** | `diet_plans`, `diet_meals` | Propuestas. |
-| **Módulo 5 — Accesos** | `access_logs` | Propuesta. |
-| **Módulo 6 — Productos** | `products`, `product_sales`, `product_stock_movements` | Propuestas. |
+| **Catálogos** (`services`, `lockers`, `products`, `users`, `instructors`, `members`) | **Desactivación lógica** (`status = 'inactive'` / `'maintenance'`) + `ON DELETE RESTRICT` en FKs hijas | Evita pérdida accidental de historiales financieros, accesos o asignaciones. |
+| **Detalles dependientes** (`routine_exercises`, `diet_meals`) | `ON DELETE CASCADE` desde su cabecera | No tienen sentido fuera de su rutina o plan alimenticio. |
+| **Referencias opcionales** (`instructor_id`, `member_id` en ventas, `payment_id` en accesos, `user_id` auditor) | `ON DELETE SET NULL` | Conserva el registro histórico aunque se desvincule la referencia secundaria. |
+| **Registros históricos/transaccionales** (`payments`, `access_logs`, `product_sales`, `product_stock_movements`, `locker_assignments`) | **Sin eliminación física** en operación normal | Garantiza trazabilidad y auditoría. |
+
+## Reglas clave de consistencia y transacciones
+
+1. **Casilleros exclusivos (ADR-006)**: asignación y liberación ejecutan `BEGIN ... COMMIT` con bloqueo `SELECT ... FOR UPDATE` sobre `lockers` y están respaldadas por el índice único parcial `uq_locker_active_assignment ON locker_assignments (locker_id) WHERE status = 'active'`.
+2. **Ventas e inventario (ADR-006)**: toda venta bloquea la fila del producto con `FOR UPDATE`, valida `status = 'active'` y `stock >= quantity`, descuenta `products.stock` y registra `product_sales` + `product_stock_movements` atómicamente.
+3. **Precios congelados**: `member_services.price_applied` y `product_sales.unit_price` guardan el precio vigente al momento de la operación.
+4. **Cobertura de membresías (ADR-004)**: `payments` almacena `coverage_start_date` y `coverage_end_date` con continuidad ante renovaciones anticipadas y `CHECK (coverage_end_date >= coverage_start_date)`.
+5. **Idempotencia**: `database/schema.sql`, las migraciones en `database/migrations/` y la carga de demostración `database/seed_demo.sql` son idempotentes y se verifican ejecutándolas dos veces con `psql -v ON_ERROR_STOP=1`.
 
 ---
 
 ## Referencias relacionadas
 
-- [Modelo de Datos Actual](./modelo-datos-actual.md)
-- [Modelo de Datos Propuesto](./modelo-datos-propuesto.md)
 - [Decisiones Arquitectónicas](../arquitectura/decisiones-arquitectonicas.md)
+- [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md)
+- [Esquema SQL Fuente](../../database/schema.sql)

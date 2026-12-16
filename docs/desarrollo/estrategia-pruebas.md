@@ -79,7 +79,7 @@ Cada incremento debe pasar las siguientes pruebas de seguridad:
 ## 4. Criterio de definición de "Terminado" (Definition of Done)
 
 Un incremento puede marcarse como terminado únicamente cuando:
-1. Cumple todas las reglas de [Reglas Obligatorias de Desarrollo](./reglas-obligatorias.md).
+1. Cumple todas las reglas obligatorias de [AGENTS.md](../../AGENTS.md).
 2. Pasa sintaxis PHP, PSR-12 (`phpcs`) y `PHPStan` nivel 5 sin errores.
 3. Su esquema SQL es idempotente y pasa la validación PostgreSQL con `ON_ERROR_STOP=1`.
 4. Todos sus casos de prueba (`CP-*`) y pruebas de seguridad negativas pasan.

@@ -1,6 +1,6 @@
 # Criterios Obligatorios de Seguridad
 
-> **Estado actualizado (Fase 3)**: Los controles de aplicación (variables de entorno `.env`/`Env`, escape `Security::e()`, CSRF con `hash_equals()`, mutaciones `POST`, sesiones endurecidas, autenticación `AuthController`/`UserController`, RBAC centralizado `Permissions` con roles `admin`/`employee`/`instructor`, validación estricta `Validator`, cabeceras HTTP y manejo global de `Throwable`) fueron **implementados en la rama `feature/fase-3-saneamiento`**. Su ejecución en vivo con PHP 8.1+, PostgreSQL 14+ y Nginx en dos nodos permanece pendiente de verificación en entorno con runtime instalado (ver `INFORME_SANEAMIENTO_FASE3.md`).
+> **Estado actualizado (Post-Fase 4)**: Los controles de aplicación (variables de entorno `.env`/`Env`, escape `Security::e()`, CSRF con `hash_equals()`, mutaciones `POST`, sesiones endurecidas, autenticación `AuthController`/`UserController`, RBAC centralizado `Permissions` con **2 roles definitivos: `admin` y `employee`**, validación estricta `Validator`, cabeceras HTTP CSP `'self'` y manejo global de `Throwable`) están **implementados e integrados en `main`** (ver `INFORME_SANEAMIENTO_FASE3.md` y [ADR-005](../arquitectura/decisiones-arquitectonicas.md)).
 
 ---
 
@@ -134,7 +134,7 @@ El sistema reconoce **exclusivamente 2 roles de acceso**:
 
 ## 6. Referencias relacionadas
 
-- [Arquitectura Actual](../arquitectura/arquitectura-actual.md)
+- [Instrucciones y Reglas Obligatorias (AGENTS.md)](../../AGENTS.md)
+- [Arquitectura Objetivo](../arquitectura/arquitectura-objetivo.md)
 - [Comunicación entre Dos Nodos](../arquitectura/comunicacion-dos-nodos.md)
 - [Criterios DevSecOps](./criterios-devsecops.md)
-- [Reglas Obligatorias de Desarrollo](../desarrollo/reglas-obligatorias.md)

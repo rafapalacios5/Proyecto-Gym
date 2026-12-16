@@ -283,6 +283,55 @@ Consulta `DESPLIEGUE_DOS_NODOS.md` para instrucciones completas de configuració
 - Confirma la configuración del servidor web
 - **Windows**: Verifica que los archivos estén en la ruta correcta (rutas con barras `/` o `\`)
 
+## 🐳 Ejecución Opcional con Docker (Simulación Local de Dos Nodos Lógicos)
+
+Esta opción permite levantar el proyecto completo en un entorno local **simulando dos nodos lógicos** mediante contenedores y redes aisladas en `docker-compose.yml` (**no sustituye a dos servidores físicos o máquinas virtuales independientes**):
+
+- **Nodo 1 lógico (`nodo1-proxy`)**: Nginx actuando únicamente como reverse proxy en `http://localhost:8080`, sin PHP, sin credenciales y sin acceso de red a PostgreSQL.
+- **Nodo 2 lógico (`nodo2-nginx`, `nodo2-php`, `nodo2-postgres`)**: Nginx + PHP-FPM 8.1 (`pdo`, `pdo_pgsql`, `mbstring`) + PostgreSQL 14 aislado en la red interna `nodo2-internal`.
+
+### Requisitos
+- Docker y Docker Compose v2 (`docker compose`).
+
+### Pasos para levantar desde cero tras clonar el repositorio
+
+1. **Crear el archivo de variables de entorno local** (no se versiona en Git):
+   ```bash
+   cp .env.example .env
+   ```
+   Edita `.env` y define una contraseña propia en `DB_PASS` (sin subir `.env` al repositorio).
+
+2. **Construir e iniciar los contenedores** (PostgreSQL ejecuta automáticamente `database/schema.sql` al inicializar el volumen):
+   ```bash
+   docker compose up -d --build
+   ```
+
+3. **Crear el primer usuario administrador** (pasando credenciales temporales por variables de entorno; mínimo 8 caracteres con letras y números):
+   ```bash
+   docker compose exec -T \
+     -e INITIAL_ADMIN_EMAIL=admin@gimnasio.local \
+     -e INITIAL_ADMIN_NAME="Administrador" \
+     -e INITIAL_ADMIN_PASSWORD="<tu_clave_admin>" \
+     nodo2-php php database/seed_users.php
+   ```
+
+4. *(Opcional)* **Cargar datos de demostración idempotentes** (~30 registros por módulo):
+   ```bash
+   docker compose exec -T nodo2-postgres \
+     psql -U gimnasio_user -d gimnasio_db -v ON_ERROR_STOP=1 < database/seed_demo.sql
+   ```
+
+5. **Abrir la aplicación en el navegador**:
+   - `http://localhost:8080`
+
+6. **Detener o reiniciar desde cero**:
+   ```bash
+   docker compose down        # Detiene contenedores conservando los datos
+   docker compose down -v     # Detiene contenedores y elimina el volumen para empezar desde cero
+   ```
+
+Para instalación sin Docker o despliegue en dos hosts reales, consulta `INSTRUCCIONES_EJECUCION.md` y `DESPLIEGUE_DOS_NODOS.md`.
+
 ## 📄 Licencia
 
 Este proyecto es educativo y está diseñado para fines de enseñanza.

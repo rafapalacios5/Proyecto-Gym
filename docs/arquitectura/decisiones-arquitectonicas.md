@@ -23,9 +23,9 @@ Este documento registra las decisiones técnicas vinculantes del proyecto y su e
 
 ## ADR-003 — Completar el módulo de Instructores
 
-- **Estado**: **Aprobada e Implementada (Fase 3)**
-- **Decisión**: Completar la integración del módulo de Instructores:
-  - Tabla `instructors` (`id`, `user_id`, `name`, `email`, `phone`, `specialization`, `hire_date`, `status`, timestamps) en `database/schema.sql` y migración idempotente.
+- **Estado**: **Aprobada e Implementada (Fase 3; actualizada en Post-Fase 4 sin `user_id`)**
+- **Decisión**: Completar la integración del módulo de Instructores como entidad de negocio:
+  - Tabla `instructors` (`id`, `name`, `email`, `phone`, `specialization`, `hire_date`, `status`, timestamps) en `database/schema.sql` y migraciones idempotentes. *(La columna `user_id` fue retirada al eliminar el rol de acceso `instructor` en ADR-005).*
   - Modelo `models/Instructor.php` y controlador `controllers/InstructorController.php` con CRUD completo + consulta individual (`show`) + desactivación/reactivación lógica (`POST` + CSRF).
   - Vistas `views/instructors/{index,show,create,edit}.php` e integración en `public/index.php` y `views/layouts/header.php`.
   - Relación con `classes` mediante `classes.instructor_id REFERENCES instructors(id) ON DELETE SET NULL` (conservando `classes.instructor` sincronizada).
@@ -61,7 +61,7 @@ Este documento registra las decisiones técnicas vinculantes del proyecto y su e
 
 ## ADR-006 — Estrategia de transacciones e integridad en inventario y casilleros
 
-- **Estado**: **Aprobada (implementación en módulos de Fase 4)**
+- **Estado**: **Aprobada e Implementada (Fase 4 — Módulos 2 y 6)**
 - **Decisión**: Índice único parcial en `locker_assignments` (`WHERE status = 'active'`) y transacciones `BEGIN`/`FOR UPDATE`/`COMMIT`/`ROLLBACK` en casilleros y ventas/inventario de productos.
 
 ---

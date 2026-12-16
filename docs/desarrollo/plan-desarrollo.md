@@ -1,10 +1,11 @@
 # Plan Preliminar de Desarrollo (Incrementos)
 
-> **Estado actualizado (Cierre Fase 4 — `main` en `9e11f09`)**:
-> - **Fase 1 (Auditoría técnica)**: Completada ([AUDITORIA_TECNICA_FASE1.md](../../AUDITORIA_TECNICA_FASE1.md)).
+> **Estado actualizado (`main`)**:
+> - **Fase 1 (Auditoría técnica)**: Completada (hallazgos resueltos en Fase 3; resumen en [INFORME_SANEAMIENTO_FASE3.md](../../INFORME_SANEAMIENTO_FASE3.md)).
 > - **Fase 2 (Arquitectura y diseño)**: Completada (`bfb0fd7`).
 > - **Fase 3 (Incrementos 1, 2 y 3 — Saneamiento, seguridad, DevSecOps y preparación dos nodos)**: Completada, verificada en CI e integrada en `main` (PR #1, `2c7a8b4`).
-> - **Fase 4 (Incrementos 4 a 9 — Los 6 módulos funcionales)**: Completada, verificada en CI (`CI/CD Pipeline - DevSecOps`) e integrada en `main` mediante PRs #2 a #7 (`5468658`, `a94bf99`, `4820ab0`, `6af9250`, `596961a`, `9e11f09`).
+> - **Fase 4 (Incrementos 4 a 9 — Los 6 módulos funcionales)**: Completada, verificada en CI e integrada en `main` mediante PRs #2 a #7 (`5468658` .. `9e11f09`).
+> - **Post-Fase 4 (Rediseño Dark Athletic G-Fit, dos roles `admin`/`employee`, galería local y `seed_demo.sql`)**: Integrado en `main` (`09014b6`).
 > - **Fase 5 (Incremento 10 — Integración final, pruebas E2E y despliegue real en dos nodos)**: **Pendiente** de aprobación para iniciar.
 
 ---
@@ -137,7 +138,7 @@ flowchart TD
 
 ## 4. Referencias relacionadas
 
+- [Instrucciones y Reglas Obligatorias (AGENTS.md)](../../AGENTS.md)
 - [Decisiones Arquitectónicas](../arquitectura/decisiones-arquitectonicas.md)
 - [Estrategia de Pruebas](./estrategia-pruebas.md)
 - [Criterios DevSecOps](../seguridad/criterios-devsecops.md)
-- [Reglas Obligatorias de Desarrollo](./reglas-obligatorias.md)

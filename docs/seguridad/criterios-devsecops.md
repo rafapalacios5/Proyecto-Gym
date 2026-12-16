@@ -105,7 +105,7 @@ Solo cuando todas las pruebas negativas **fallen donde deben fallar** y la rama 
 
 ## 6. Referencias relacionadas
 
+- [Instrucciones y Reglas Obligatorias (AGENTS.md)](../../AGENTS.md)
 - [Criterios de Seguridad](./criterios-seguridad.md)
 - [Plan de Desarrollo](../desarrollo/plan-desarrollo.md)
 - [Estrategia de Pruebas](../desarrollo/estrategia-pruebas.md)
-- [Reglas Obligatorias de Desarrollo](../desarrollo/reglas-obligatorias.md)

@@ -130,10 +130,10 @@ Permitir registrar, organizar y consultar **planes de alimentación y dietas sem
 
 ## 10. Casos de uso principales
 
-1. **CU-DIE-01**: El instructor crea un plan semanal "Plan Semanal Balanceado" para un miembro activo.
-2. **CU-DIE-02**: El instructor registra desayuno, media mañana, almuerzo, merienda y cena para Lunes y Martes con descripción y calorías.
-3. **CU-DIE-03**: El empleado consulta la dieta semanal del miembro en `show` y visualiza la grilla organizada por día y tipo de comida con suma diaria de calorías.
-4. **CU-DIE-04**: El instructor actualiza la cena del Lunes y posteriormente finaliza el plan al terminar la semana/mes.
+1. **CU-DIE-01**: El administrador crea un plan semanal "Plan Semanal Balanceado" para un miembro activo.
+2. **CU-DIE-02**: El administrador registra desayuno, media mañana, almuerzo, merienda y cena para Lunes y Martes con descripción y calorías.
+3. **CU-DIE-03**: El administrador consulta la dieta semanal del miembro en `show` y visualiza la grilla organizada por día y tipo de comida con suma diaria de calorías.
+4. **CU-DIE-04**: El administrador actualiza la cena del Lunes y posteriormente finaliza el plan al terminar la semana/mes.
 
 ---
 

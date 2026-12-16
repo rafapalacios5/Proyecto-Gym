@@ -111,21 +111,24 @@ Todos los módulos existentes y los seis nuevos deben seguir exactamente esta se
   - Captura global de `Throwable` (no solo `Exception`) con respuesta HTTP controlada y registro técnico en log.
   - Verificación centralizada o delegada de sesión/autenticación para rutas protegidas.
 
-#### Registro proyectado de controladores (lista blanca)
+#### Registro de controladores implementados (lista blanca en `public/index.php`)
 
-| Clave `controller` | Clase Controlador | Estado |
+| Clave `controller` | Clase Controlador | Estado real |
 | :--- | :--- | :--- |
-| `auth` | `AuthController` | Propuesto (Fase 3 — Seguridad) |
-| `member` | `MemberController` | Existente |
-| `class` | `ClassController` | Existente |
-| `payment` | `PaymentController` | Existente |
-| `instructor` | `InstructorController` | Existente incompleto (ver ADR-003) |
-| `service` | `ServiceController` | Propuesto (Módulo 1) |
-| `locker` | `LockerController` | Propuesto (Módulo 2) |
-| `routine` | `RoutineController` | Propuesto (Módulo 3) |
-| `diet` | `DietController` | Propuesto (Módulo 4) |
-| `access` | `AccessController` | Propuesto (Módulo 5) |
-| `product` | `ProductController` | Propuesto (Módulo 6) |
+| `auth` | `AuthController` | Implementado (inicio/cierre de sesión, sesiones endurecidas) |
+| `user` | `UserController` | Implementado (gestión de cuentas `admin` y `employee`) |
+| `member` | `MemberController` | Implementado (CRUD + estadísticas SSR de miembros) |
+| `class` | `ClassController` | Implementado (CRUD + relación con `instructors`) |
+| `payment` | `PaymentController` | Implementado (pagos de membresía + vigencia ADR-004) |
+| `instructor` | `InstructorController` | Implementado (entidad de negocio sin acceso al sistema — ADR-003/ADR-005) |
+| `service` | `ServiceController` | Implementado (Módulo 1: catálogo y contrataciones `member_services`) |
+| `locker` | `LockerController` | Implementado (Módulo 2: casilleros exclusivos con `FOR UPDATE` — ADR-006) |
+| `routine` | `RoutineController` | Implementado (Módulo 3: rutinas semanales y ejercicios) |
+| `diet` | `DietController` | Implementado (Módulo 4: planes alimenticios administrativos, sin `instructor_id`) |
+| `access` | `AccessController` | Implementado (Módulo 5: check-in/check-out validado contra cobertura) |
+| `product` | `ProductController` | Implementado (Módulo 6: catálogo, ventas transaccionales y kardex) |
+
+> **Inventario real por capa**: 12 controladores, 17 modelos PDO (`User`, `Member`, `ClassModel`, `Payment`, `Instructor`, `Service`, `MemberService`, `Locker`, `LockerAssignment`, `WorkoutRoutine`, `RoutineExercise`, `DietPlan`, `DietMeal`, `AccessLog`, `Product`, `ProductSale`, `ProductStockMovement`), 14 grupos de vistas SSR bajo CSP estricta y 19 tablas en PostgreSQL 14+.
 
 ### 5.2. Controladores (`controllers/`)
 - Reciben solicitudes HTTP (`$_GET`, `$_POST`, `$_SESSION`, `$_SERVER['REQUEST_METHOD']`).
@@ -162,8 +165,8 @@ Todos los módulos existentes y los seis nuevos deben seguir exactamente esta se
 
 ## 7. Referencias relacionadas
 
-- [Arquitectura Actual](./arquitectura-actual.md)
+- [Instrucciones y Reglas Obligatorias (AGENTS.md)](../../AGENTS.md)
 - [Decisiones Arquitectónicas](./decisiones-arquitectonicas.md)
 - [Comunicación entre Dos Nodos](./comunicacion-dos-nodos.md)
-- [Reglas Obligatorias de Desarrollo](../desarrollo/reglas-obligatorias.md)
+- [Diagrama Entidad-Relación](../base-datos/diagrama-er.md)
 - [Criterios de Seguridad](../seguridad/criterios-seguridad.md)
