@@ -101,7 +101,7 @@ $hasActions = $canEdit || $canToggle || $canRestock || $canSale || $canViewMovem
                             <div class="media-cell">
                                 <?php $imgUrl = (string) ($product['image_url'] ?? ''); ?>
                                 <?php if ($imgUrl !== '' && Validator::isValidLocalImagePath($imgUrl)): ?>
-                                    <img src="<?php echo Security::e($imgUrl); ?>"
+                                    <img src="<?php echo Security::e($imgUrl); ?>?v=2"
                                          alt="<?php echo Security::e($product['name']); ?>"
                                          width="72"
                                          height="48"

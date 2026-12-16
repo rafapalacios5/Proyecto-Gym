@@ -44,7 +44,7 @@ $allMealTypes = DietMeal::allMealTypes();
     ?>
     <div class="<?php echo $hasCover ? 'detail-with-media' : ''; ?>">
         <?php if ($hasCover): ?>
-            <img src="<?php echo Security::e($planImage); ?>"
+            <img src="<?php echo Security::e($planImage); ?>?v=2"
                  alt="<?php echo Security::e($plan['name']); ?>"
                  width="280"
                  height="210"

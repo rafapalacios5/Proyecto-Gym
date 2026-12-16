@@ -37,7 +37,7 @@ $allDays = RoutineExercise::allDays();
     ?>
     <div class="<?php echo $hasCover ? 'detail-with-media' : ''; ?>">
         <?php if ($hasCover): ?>
-            <img src="<?php echo Security::e($routineImage); ?>"
+            <img src="<?php echo Security::e($routineImage); ?>?v=2"
                  alt="<?php echo Security::e($routine['name']); ?>"
                  width="280"
                  height="210"
