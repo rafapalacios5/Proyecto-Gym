@@ -115,6 +115,7 @@ class DietController
             'end_date' => '',
             'status' => 'active',
             'notes' => '',
+            'image_url' => '',
         ];
 
         require __DIR__ . '/../views/diets/create.php';
@@ -137,6 +138,7 @@ class DietController
             'end_date' => Validator::trimmedString($_POST['end_date'] ?? ''),
             'status' => 'active',
             'notes' => Validator::trimmedString($_POST['notes'] ?? ''),
+            'image_url' => Validator::trimmedString($_POST['image_url'] ?? ''),
         ];
 
         [$errors, $sanitized] = $this->validatePlan($rawInput, null);
@@ -189,6 +191,7 @@ class DietController
             'end_date' => (string) ($plan['end_date'] ?? ''),
             'status' => (string) $plan['status'],
             'notes' => (string) ($plan['notes'] ?? ''),
+            'image_url' => (string) ($plan['image_url'] ?? ''),
         ];
 
         require __DIR__ . '/../views/diets/edit.php';
@@ -224,6 +227,7 @@ class DietController
             'end_date' => Validator::trimmedString($_POST['end_date'] ?? ''),
             'status' => Validator::trimmedString($_POST['status'] ?? ''),
             'notes' => Validator::trimmedString($_POST['notes'] ?? ''),
+            'image_url' => Validator::trimmedString($_POST['image_url'] ?? ''),
         ];
 
         [$errors, $sanitized] = $this->validatePlan($rawInput, (int) $existing['member_id']);
@@ -405,7 +409,8 @@ class DietController
      *     start_date: string,
      *     end_date: ?string,
      *     status: string,
-     *     notes: ?string
+     *     notes: ?string,
+     *     image_url: ?string
      * }}
      */
     private function validatePlan(array $data, ?int $currentMemberId): array
@@ -468,6 +473,11 @@ class DietController
             $errors['notes'] = 'Las notas no pueden superar los 1000 caracteres.';
         }
 
+        $imageUrl = (string) ($data['image_url'] ?? '');
+        if ($imageUrl !== '' && !Validator::isValidLocalImagePath($imageUrl)) {
+            $errors['image_url'] = 'La imagen seleccionada no pertenece a la galería local permitida.';
+        }
+
         if (!empty($errors) || $memberId === null) {
             return [$errors, null];
         }
@@ -483,6 +493,7 @@ class DietController
                 'end_date' => $endDate !== '' ? $endDate : null,
                 'status' => $status,
                 'notes' => $notes !== '' ? $notes : null,
+                'image_url' => $imageUrl !== '' ? $imageUrl : null,
             ],
         ];
     }

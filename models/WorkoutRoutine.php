@@ -103,15 +103,18 @@ class WorkoutRoutine
      *     start_date: string,
      *     end_date: ?string,
      *     status?: string,
-     *     notes: ?string
+     *     notes: ?string,
+     *     image_url?: ?string
      * } $data
      */
     public function create(array $data): int
     {
+        $imageUrl = $data['image_url'] ?? null;
         $sql = 'INSERT INTO workout_routines (
-                    member_id, instructor_id, name, goal, level, start_date, end_date, status, notes
+                    member_id, instructor_id, name, goal, level, start_date, end_date, status, notes, image_url
                 ) VALUES (
-                    :member_id, :instructor_id, :name, :goal, :level, :start_date, :end_date, :status, :notes
+                    :member_id, :instructor_id, :name, :goal, :level,
+                    :start_date, :end_date, :status, :notes, :image_url
                 )';
         $stmt = $this->db->prepare($sql);
         $stmt->execute([
@@ -124,6 +127,7 @@ class WorkoutRoutine
             'end_date' => ($data['end_date'] !== null && $data['end_date'] !== '') ? $data['end_date'] : null,
             'status' => $data['status'] ?? 'active',
             'notes' => ($data['notes'] !== null && $data['notes'] !== '') ? $data['notes'] : null,
+            'image_url' => ($imageUrl !== null && $imageUrl !== '') ? $imageUrl : null,
         ]);
 
         return (int) $this->db->lastInsertId();
@@ -141,11 +145,13 @@ class WorkoutRoutine
      *     start_date: string,
      *     end_date: ?string,
      *     status: string,
-     *     notes: ?string
+     *     notes: ?string,
+     *     image_url?: ?string
      * } $data
      */
     public function update(int $id, array $data): bool
     {
+        $imageUrl = $data['image_url'] ?? null;
         $sql = 'UPDATE workout_routines
                 SET member_id = :member_id,
                     instructor_id = :instructor_id,
@@ -156,6 +162,7 @@ class WorkoutRoutine
                     end_date = :end_date,
                     status = :status,
                     notes = :notes,
+                    image_url = :image_url,
                     updated_at = CURRENT_TIMESTAMP
                 WHERE id = :id';
         $stmt = $this->db->prepare($sql);
@@ -171,6 +178,7 @@ class WorkoutRoutine
             'end_date' => ($data['end_date'] !== null && $data['end_date'] !== '') ? $data['end_date'] : null,
             'status' => $data['status'],
             'notes' => ($data['notes'] !== null && $data['notes'] !== '') ? $data['notes'] : null,
+            'image_url' => ($imageUrl !== null && $imageUrl !== '') ? $imageUrl : null,
         ]);
     }
 
@@ -216,5 +224,22 @@ class WorkoutRoutine
         ];
 
         return $labels[$status] ?? 'Desconocido';
+    }
+
+    /**
+     * Galería local curada de portadas disponibles para rutinas (CSP 'self').
+     *
+     * @return array<string, string>
+     */
+    public static function availableImages(): array
+    {
+        return [
+            '/assets/img/routines/hipertrofia.jpg' => 'Hipertrofia y Pesas',
+            '/assets/img/routines/fuerza.jpg' => 'Fuerza y Potencia',
+            '/assets/img/routines/cardio.jpg' => 'Cardio y Resistencia',
+            '/assets/img/routines/funcional.jpg' => 'Entrenamiento Funcional',
+            '/assets/img/routines/calistenia.jpg' => 'Calistenia y Peso Corporal',
+            '/assets/img/routines/movilidad.jpg' => 'Movilidad, Yoga y Estiramiento',
+        ];
     }
 }

@@ -91,15 +91,18 @@ class DietPlan
      *     start_date: string,
      *     end_date: ?string,
      *     status?: string,
-     *     notes: ?string
+     *     notes: ?string,
+     *     image_url?: ?string
      * } $data
      */
     public function create(array $data): int
     {
+        $imageUrl = $data['image_url'] ?? null;
         $sql = 'INSERT INTO diet_plans (
-                    member_id, name, goal, daily_calories_target, start_date, end_date, status, notes
+                    member_id, name, goal, daily_calories_target, start_date, end_date, status, notes, image_url
                 ) VALUES (
-                    :member_id, :name, :goal, :daily_calories_target, :start_date, :end_date, :status, :notes
+                    :member_id, :name, :goal, :daily_calories_target,
+                    :start_date, :end_date, :status, :notes, :image_url
                 )';
         $stmt = $this->db->prepare($sql);
         $stmt->execute([
@@ -111,6 +114,7 @@ class DietPlan
             'end_date' => ($data['end_date'] !== null && $data['end_date'] !== '') ? $data['end_date'] : null,
             'status' => $data['status'] ?? 'active',
             'notes' => ($data['notes'] !== null && $data['notes'] !== '') ? $data['notes'] : null,
+            'image_url' => ($imageUrl !== null && $imageUrl !== '') ? $imageUrl : null,
         ]);
 
         return (int) $this->db->lastInsertId();
@@ -127,11 +131,13 @@ class DietPlan
      *     start_date: string,
      *     end_date: ?string,
      *     status: string,
-     *     notes: ?string
+     *     notes: ?string,
+     *     image_url?: ?string
      * } $data
      */
     public function update(int $id, array $data): bool
     {
+        $imageUrl = $data['image_url'] ?? null;
         $sql = 'UPDATE diet_plans
                 SET member_id = :member_id,
                     name = :name,
@@ -141,6 +147,7 @@ class DietPlan
                     end_date = :end_date,
                     status = :status,
                     notes = :notes,
+                    image_url = :image_url,
                     updated_at = CURRENT_TIMESTAMP
                 WHERE id = :id';
         $stmt = $this->db->prepare($sql);
@@ -155,6 +162,7 @@ class DietPlan
             'end_date' => ($data['end_date'] !== null && $data['end_date'] !== '') ? $data['end_date'] : null,
             'status' => $data['status'],
             'notes' => ($data['notes'] !== null && $data['notes'] !== '') ? $data['notes'] : null,
+            'image_url' => ($imageUrl !== null && $imageUrl !== '') ? $imageUrl : null,
         ]);
     }
 
@@ -186,5 +194,22 @@ class DietPlan
         ];
 
         return $labels[$status] ?? 'Desconocido';
+    }
+
+    /**
+     * Galería local curada de portadas disponibles para planes alimenticios (CSP 'self').
+     *
+     * @return array<string, string>
+     */
+    public static function availableImages(): array
+    {
+        return [
+            '/assets/img/diets/balanceado.jpg' => 'Menú Balanceado Diario',
+            '/assets/img/diets/proteico.jpg' => 'Enfoque Alto en Proteína',
+            '/assets/img/diets/definicion.jpg' => 'Menú Ligero / Ensaladas',
+            '/assets/img/diets/volumen.jpg' => 'Menú Energético / Avena y Bowls',
+            '/assets/img/diets/vegetariano.jpg' => 'Menú Vegetariano y Granos',
+            '/assets/img/diets/recuperacion.jpg' => 'Hidratación y Batidos Naturales',
+        ];
     }
 }

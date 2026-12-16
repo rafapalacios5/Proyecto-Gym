@@ -97,6 +97,7 @@ class RoutineController
             'end_date' => '',
             'status' => 'active',
             'notes' => '',
+            'image_url' => '',
         ];
 
         require __DIR__ . '/../views/routines/create.php';
@@ -120,6 +121,7 @@ class RoutineController
             'end_date' => Validator::trimmedString($_POST['end_date'] ?? ''),
             'status' => 'active',
             'notes' => Validator::trimmedString($_POST['notes'] ?? ''),
+            'image_url' => Validator::trimmedString($_POST['image_url'] ?? ''),
         ];
 
         [$errors, $sanitized] = $this->validateRoutine($rawInput, null, null);
@@ -170,6 +172,7 @@ class RoutineController
             'end_date' => (string) ($routine['end_date'] ?? ''),
             'status' => (string) $routine['status'],
             'notes' => (string) ($routine['notes'] ?? ''),
+            'image_url' => (string) ($routine['image_url'] ?? ''),
         ];
 
         require __DIR__ . '/../views/routines/edit.php';
@@ -206,6 +209,7 @@ class RoutineController
             'end_date' => Validator::trimmedString($_POST['end_date'] ?? ''),
             'status' => Validator::trimmedString($_POST['status'] ?? ''),
             'notes' => Validator::trimmedString($_POST['notes'] ?? ''),
+            'image_url' => Validator::trimmedString($_POST['image_url'] ?? ''),
         ];
 
         $currentMemberId = (int) $existing['member_id'];
@@ -494,7 +498,8 @@ class RoutineController
      *     start_date: string,
      *     end_date: ?string,
      *     status: string,
-     *     notes: ?string
+     *     notes: ?string,
+     *     image_url: ?string
      * }}
      */
     private function validateRoutine(array $data, ?int $currentMemberId, ?int $currentInstructorId): array
@@ -568,6 +573,11 @@ class RoutineController
             $errors['notes'] = 'Las observaciones no pueden superar los 1000 caracteres.';
         }
 
+        $imageUrl = (string) ($data['image_url'] ?? '');
+        if ($imageUrl !== '' && !Validator::isValidLocalImagePath($imageUrl)) {
+            $errors['image_url'] = 'La imagen seleccionada no pertenece a la galería local permitida.';
+        }
+
         if (!empty($errors) || $memberId === null) {
             return [$errors, null];
         }
@@ -584,6 +594,7 @@ class RoutineController
                 'end_date' => $endDate !== '' ? $endDate : null,
                 'status' => $status,
                 'notes' => $notes !== '' ? $notes : null,
+                'image_url' => $imageUrl !== '' ? $imageUrl : null,
             ],
         ];
     }

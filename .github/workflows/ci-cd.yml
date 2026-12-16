@@ -164,6 +164,8 @@ jobs:
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_modulo6_productos.sql
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_roles_admin_employee.sql
           psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_roles_admin_employee.sql
+          psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_media_images.sql
+          psql -d test_gimnasio_db -v ON_ERROR_STOP=1 -f database/migrations/2026_04_media_images.sql
 
       - name: Validar tablas, columnas ADR-003/ADR-004 y ausencia de duplicados
         env:
@@ -250,6 +252,13 @@ jobs:
             "SELECT COUNT(*) FROM users WHERE role = 'instructor';")
           if [ "$INSTRUCTOR_USERS" -ne 0 ]; then
             echo "ERROR: No deben existir cuentas con role = 'instructor' en users."
+            exit 1
+          fi
+
+          MEDIA_COLS=$(psql -d test_gimnasio_db -tA -c \
+            "SELECT COUNT(*) FROM information_schema.columns WHERE table_name IN ('products', 'workout_routines', 'diet_plans') AND column_name = 'image_url';")
+          if [ "$MEDIA_COLS" -ne 3 ]; then
+            echo "ERROR: Faltan columnas image_url en products, workout_routines o diet_plans."
             exit 1
           fi
 

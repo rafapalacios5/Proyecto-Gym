@@ -63,6 +63,7 @@ class ProductController
             'stock' => '0',
             'min_stock' => '5',
             'status' => 'active',
+            'image_url' => '',
         ];
 
         require __DIR__ . '/../views/products/create.php';
@@ -85,6 +86,7 @@ class ProductController
             'stock' => Validator::trimmedString($_POST['stock'] ?? '0'),
             'min_stock' => Validator::trimmedString($_POST['min_stock'] ?? '5'),
             'status' => Validator::trimmedString($_POST['status'] ?? 'active'),
+            'image_url' => Validator::trimmedString($_POST['image_url'] ?? ''),
         ];
 
         [$errors, $sanitized] = $this->validateCreateProduct($rawInput);
@@ -131,6 +133,7 @@ class ProductController
             'price' => number_format((float) $product['price'], 2, '.', ''),
             'min_stock' => (string) $product['min_stock'],
             'status' => (string) $product['status'],
+            'image_url' => (string) ($product['image_url'] ?? ''),
         ];
 
         require __DIR__ . '/../views/products/edit.php';
@@ -165,6 +168,7 @@ class ProductController
             'price' => Validator::trimmedString($_POST['price'] ?? ''),
             'min_stock' => Validator::trimmedString($_POST['min_stock'] ?? ''),
             'status' => Validator::trimmedString($_POST['status'] ?? ''),
+            'image_url' => Validator::trimmedString($_POST['image_url'] ?? ''),
         ];
 
         [$errors, $sanitized] = $this->validateUpdateProduct($rawInput, $id);
@@ -444,7 +448,8 @@ class ProductController
      *     price: float,
      *     stock: int,
      *     min_stock: int,
-     *     status: string
+     *     status: string,
+     *     image_url: ?string
      * }}
      */
     private function validateCreateProduct(array $data): array
@@ -476,7 +481,8 @@ class ProductController
      *     description: ?string,
      *     price: float,
      *     min_stock: int,
-     *     status: string
+     *     status: string,
+     *     image_url: ?string
      * }}
      */
     private function validateUpdateProduct(array $data, int $excludeId): array
@@ -495,7 +501,8 @@ class ProductController
      *     description: ?string,
      *     price: float,
      *     min_stock: int,
-     *     status: string
+     *     status: string,
+     *     image_url: ?string
      * }}
      */
     private function validateBaseProductFields(array $data, ?int $excludeId): array
@@ -539,6 +546,11 @@ class ProductController
             $errors['description'] = 'La descripción no puede superar los 1000 caracteres.';
         }
 
+        $imageUrl = (string) ($data['image_url'] ?? '');
+        if ($imageUrl !== '' && !Validator::isValidLocalImagePath($imageUrl)) {
+            $errors['image_url'] = 'La imagen seleccionada no pertenece a la galería local permitida.';
+        }
+
         if (!empty($errors) || $price === null || $minStock === null) {
             return [$errors, null];
         }
@@ -553,6 +565,7 @@ class ProductController
                 'price' => $price,
                 'min_stock' => $minStock,
                 'status' => $status,
+                'image_url' => $imageUrl !== '' ? $imageUrl : null,
             ],
         ];
     }

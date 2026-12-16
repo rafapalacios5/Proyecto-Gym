@@ -98,11 +98,25 @@ $hasActions = $canEdit || $canToggle || $canRestock || $canSale || $canViewMovem
                     <tr>
                         <td><strong><?php echo Security::e($product['sku']); ?></strong></td>
                         <td>
-                            <?php echo Security::e($product['name']); ?>
-                            <?php if (!empty($product['description'])): ?>
-                                <br>
-                                <small><?php echo Security::e($product['description']); ?></small>
-                            <?php endif; ?>
+                            <div class="media-cell">
+                                <?php $imgUrl = (string) ($product['image_url'] ?? ''); ?>
+                                <?php if ($imgUrl !== '' && Validator::isValidLocalImagePath($imgUrl)): ?>
+                                    <img src="<?php echo Security::e($imgUrl); ?>"
+                                         alt="<?php echo Security::e($product['name']); ?>"
+                                         width="72"
+                                         height="48"
+                                         loading="lazy"
+                                         decoding="async"
+                                         class="media-thumb">
+                                <?php endif; ?>
+                                <div class="media-meta">
+                                    <strong><?php echo Security::e($product['name']); ?></strong>
+                                    <?php if (!empty($product['description'])): ?>
+                                        <br>
+                                        <small><?php echo Security::e($product['description']); ?></small>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
                         </td>
                         <td><?php echo Security::e($product['category']); ?></td>
                         <td>$<?php echo Security::e(number_format((float) $product['price'], 2)); ?></td>
