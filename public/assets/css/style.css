@@ -648,6 +648,202 @@ code {
     display: block;
 }
 
+/* ============================================================================
+   Panel Estadístico SSR (G-Fit Dark Athletic Charts)
+   ============================================================================ */
+
+.stats-dashboard {
+    display: grid;
+    gap: 1.15rem;
+    margin-bottom: 1.75rem;
+}
+
+.stats-card {
+    background: linear-gradient(160deg, var(--bg-surface) 0%, #10151d 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.stats-card-wide {
+    border-top: 3px solid var(--accent);
+}
+
+.stats-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.6rem;
+}
+
+.stats-eyebrow {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.stats-kpi-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.25rem;
+}
+
+.stats-kpi-value {
+    font-family: var(--font-display);
+    font-size: 2.35rem;
+    line-height: 1;
+    font-weight: 900;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+}
+
+.stats-kpi-unit {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.stats-pill-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.stats-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.26rem 0.72rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background-color: var(--bg-input);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+}
+
+.stats-pill-accent {
+    background-color: var(--accent-muted);
+    color: var(--accent);
+    border-color: rgba(250, 204, 21, 0.35);
+}
+
+.stats-link {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+}
+
+.stats-link:hover {
+    text-decoration: underline;
+}
+
+.stats-chart-frame,
+.stats-spark-frame {
+    margin-top: 0.85rem;
+    background-color: rgba(11, 14, 20, 0.55);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.75rem 0.4rem;
+}
+
+.stats-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.chart-grid-line {
+    stroke: #242c3a;
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.chart-base-line {
+    stroke: #334155;
+    stroke-width: 1.2;
+}
+
+.chart-callout-box {
+    fill: var(--accent);
+}
+
+.chart-callout-text {
+    fill: var(--accent-ink);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.chart-bar-value {
+    fill: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.chart-axis-label {
+    fill: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.chart-axis-label-peak {
+    fill: var(--accent);
+    font-weight: 800;
+}
+
+.chart-line-volt {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart-dot-volt {
+    fill: var(--accent);
+    stroke: var(--bg-surface);
+    stroke-width: 1.6;
+}
+
+.chart-line-emerald {
+    fill: none;
+    stroke: var(--success-text);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart-dot-emerald {
+    fill: var(--success-text);
+    stroke: var(--bg-surface);
+    stroke-width: 1.6;
+}
+
+.chart-mini-label {
+    fill: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.stats-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
 .detail-grid {
     display: grid;
     grid-template-columns: 220px 1fr;
@@ -963,7 +1159,8 @@ code {
     }
 
     .detail-grid,
-    .detail-with-media {
+    .detail-with-media,
+    .stats-mini-grid {
         grid-template-columns: 1fr;
     }
 

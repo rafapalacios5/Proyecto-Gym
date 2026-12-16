@@ -15,12 +15,13 @@ class MemberController
     }
 
     /**
-     * Lista todos los miembros registrados.
+     * Lista todos los miembros registrados junto con estadísticas mensuales SSR.
      */
     public function index(): void
     {
         Auth::requirePermission('member', 'index');
         $members = $this->memberModel->getAll();
+        $dashboardStats = $this->memberModel->getDashboardStats();
         require __DIR__ . '/../views/members/index.php';
     }
 

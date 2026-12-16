@@ -11,20 +11,20 @@ $activeController = isset($_GET['controller']) && is_string($_GET['controller'])
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
-    <title>GYM MVC — Sistema de Gestión de Gimnasio</title>
-    <link rel="stylesheet" href="/assets/css/style.css?v=3">
+    <title>G-Fit — Sistema de Gestión de Gimnasio</title>
+    <link rel="stylesheet" href="/assets/css/style.css?v=4">
 </head>
 <body>
     <header class="header">
         <div class="container">
-            <a href="/index.php" class="brand" aria-label="Inicio — GYM MVC">
+            <a href="/index.php" class="brand" aria-label="Inicio — G-Fit">
                 <svg class="brand-mark" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
                     <circle cx="24" cy="24" r="20" fill="#0c0f14" stroke="#facc15" stroke-width="5"></circle>
                     <path d="M31 19.5A9 9 0 1 0 33 25h-8.5" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
                 <span class="brand-text">
-                    <span class="logo">GYM STUDIO</span>
-                    <span class="brand-sub">Gestión Integral MVC</span>
+                    <span class="logo">G-Fit</span>
+                    <span class="brand-sub">Gestión Integral de Gimnasio</span>
                 </span>
             </a>
 
