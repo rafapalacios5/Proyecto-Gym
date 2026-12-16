@@ -4,8 +4,8 @@ require __DIR__ . '/../layouts/header.php';
 
 <section class="auth-hero" aria-labelledby="login-heading">
     <div class="auth-showcase">
-        <span class="auth-eyebrow">Plataforma Operativa &middot; Dos Nodos</span>
-        <div class="auth-showcase-title">TU CONTROL.<br>TU GIMNASIO.</div>
+        <span class="auth-eyebrow">G-Fit &middot; Plataforma Operativa</span>
+        <div class="auth-showcase-title">G-FIT.<br>TU GIMNASIO.</div>
         <p class="auth-showcase-accent">Operación integral en tiempo real.</p>
         <p class="auth-showcase-copy">
             Administra miembros, membresías con cobertura continua, clases, instructores, casilleros exclusivos,
