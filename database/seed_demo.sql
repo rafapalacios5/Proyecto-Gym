@@ -110,7 +110,7 @@ LEFT JOIN instructors i ON LOWER(TRIM(i.name)) = LOWER(TRIM(v.instructor))
 ON CONFLICT (name, schedule_time, schedule_days) DO NOTHING;
 
 -- ============================================================================
--- 4. Servicios (3 base + 27 demo = 30 servicios)
+-- 4. Servicios (3 base + 26 demo = 29 servicios)
 -- ============================================================================
 INSERT INTO services (name, description, price, duration_minutes, status) VALUES
     ('Planificación de Entrenamiento', 'Diseño mensual de microciclos según metas deportivas', 30.00, 50, 'active'),
@@ -121,7 +121,6 @@ INSERT INTO services (name, description, price, duration_minutes, status) VALUES
     ('Clase Privada de Yoga', 'Práctica adaptada de postura, movilidad y respiración', 35.00, 60, 'active'),
     ('Clase Privada de Pilates', 'Sesión uno a uno enfocada en control central', 42.00, 55, 'active'),
     ('Baño de Contraste Térmico', 'Circuito de inmersión fría y recuperación muscular', 18.00, 25, 'active'),
-    ('Alquiler de Toalla Premium', 'Paquete mensual de toalla higienizada por visita', 12.00, 15, 'active'),
     ('Estacionamiento Preferencial', 'Acceso mensual a parqueadero cubierto del gimnasio', 25.00, 30, 'active'),
     ('Locker VIP Mensual', 'Reserva exclusiva de casillero amplio todo el mes', 20.00, 30, 'active'),
     ('Orientación de Organización Alimentaria', 'Sesión administrativa para estructurar horarios de comidas', 28.00, 45, 'active'),
