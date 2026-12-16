@@ -79,7 +79,7 @@ $canToggle = Auth::can('diet', 'toggleStatus');
                             <div class="media-cell">
                                 <?php $imgUrl = (string) ($plan['image_url'] ?? ''); ?>
                                 <?php if ($imgUrl !== '' && Validator::isValidLocalImagePath($imgUrl)): ?>
-                                    <img src="<?php echo Security::e($imgUrl); ?>"
+                                    <img src="<?php echo Security::e($imgUrl); ?>?v=2"
                                          alt="<?php echo Security::e($plan['name']); ?>"
                                          width="72"
                                          height="48"
