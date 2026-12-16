@@ -25,7 +25,7 @@ Permitir crear, organizar, asignar y hacer seguimiento a rutinas de entrenamient
 | Rol | Rutinas (`workout_routines`) | Ejercicios de rutina (`routine_exercises`) |
 | :--- | :--- | :--- |
 | `admin` | CRUD completo, activar/finalizar | CRUD completo |
-| `employee` | Lectura | Lectura |
+| `employee` | Sin acceso (`HTTP 403`) | Sin acceso (`HTTP 403`) |
 
 ---
 

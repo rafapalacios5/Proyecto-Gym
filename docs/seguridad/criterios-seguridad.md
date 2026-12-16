@@ -56,7 +56,7 @@ Configurar antes de `session_start()`:
 El sistema reconoce **exclusivamente 2 roles de acceso**:
 
 1. **`admin` (Administrador)**: control completo del sistema (usuarios, instructores como entidad de negocio, clases y horarios, rutinas de ejercicios, planes alimenticios semanales, catálogos de servicios/casilleros/productos, ajustes de inventario y operación diaria).
-2. **`employee` (Empleado / Recepción)**: operación diaria de atención al cliente (gestión de miembros, registro y consulta de pagos, contratación de servicios, asignación/liberación de casilleros, control de accesos y ventas de productos, más consulta de lectura sobre clases, instructores, rutinas, dietas e inventario). No puede gestionar usuarios, instructores, clases, rutinas, dietas ni precios/ajustes de catálogo.
+2. **`employee` (Empleado / Recepción)**: operación diaria de atención al cliente (gestión de miembros, registro y consulta de pagos, contratación de servicios, asignación/liberación de casilleros, control de accesos y ventas de productos, con lectura de catálogo/inventario). No tiene acceso (ni en menú ni por URL directa) a módulos exclusivos del administrador: usuarios, instructores, clases, rutinas y dietas.
 
 *(Los instructores se registran en `instructors` para asignarse a clases y rutinas, pero no tienen cuenta de usuario, contraseña ni acceso al sistema.)*
 
@@ -64,15 +64,15 @@ El sistema reconoce **exclusivamente 2 roles de acceso**:
 | :--- | :---: | :---: |
 | **Usuarios / Roles** (`users`) | CRUD / Estado | — |
 | **Miembros** (`members`) | CRUD | CRUD |
-| **Clases y horarios** (`classes`) | CRUD | Lectura |
+| **Clases y horarios** (`classes`) | CRUD | — |
 | **Pagos** (`payments`) | Lectura / Crear | Lectura / Crear |
-| **Instructores** (`instructors`) | CRUD / Activar | Lectura |
+| **Instructores** (`instructors`) | CRUD / Activar | — |
 | **Servicios — Catálogo** (`services`) | CRUD / Activar | Lectura |
 | **Servicios — Contratados** (`member_services`) | Lectura / Asignar / Estado | Lectura / Asignar / Estado |
 | **Casilleros — Catálogo** (`lockers`) | CRUD / Mantenimiento | Lectura / Mantenimiento |
 | **Casilleros — Asignaciones** (`locker_assignments`) | Asignar / Liberar / Historial | Asignar / Liberar / Historial |
-| **Rutinas de ejercicios** (`workout_routines`, `routine_exercises`) | CRUD / Finalizar | Lectura |
-| **Alimentación y dietas** (`diet_plans`, `diet_meals`) | CRUD / Finalizar | Lectura |
+| **Rutinas de ejercicios** (`workout_routines`, `routine_exercises`) | CRUD / Finalizar | — |
+| **Alimentación y dietas** (`diet_plans`, `diet_meals`) | CRUD / Finalizar | — |
 | **Accesos** (`access_logs`) | Check-in / Check-out / Historial | Check-in / Check-out / Historial |
 | **Productos — Catálogo y stock** (`products`, `product_stock_movements`) | CRUD / Reposición / Ajuste | Lectura |
 | **Productos — Ventas** (`product_sales`) | Registrar venta / Historial | Registrar venta / Historial |

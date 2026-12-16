@@ -29,7 +29,7 @@ class Permissions
             'delete' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
         ],
         'class' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'index' => [self::ROLE_ADMIN],
             'create' => [self::ROLE_ADMIN],
             'store' => [self::ROLE_ADMIN],
             'edit' => [self::ROLE_ADMIN],
@@ -42,8 +42,8 @@ class Permissions
             'store' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
         ],
         'instructor' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
-            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'index' => [self::ROLE_ADMIN],
+            'show' => [self::ROLE_ADMIN],
             'create' => [self::ROLE_ADMIN],
             'store' => [self::ROLE_ADMIN],
             'edit' => [self::ROLE_ADMIN],
@@ -84,8 +84,8 @@ class Permissions
             'history' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
         ],
         'routine' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
-            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'index' => [self::ROLE_ADMIN],
+            'show' => [self::ROLE_ADMIN],
             'create' => [self::ROLE_ADMIN],
             'store' => [self::ROLE_ADMIN],
             'edit' => [self::ROLE_ADMIN],
@@ -97,8 +97,8 @@ class Permissions
             'deleteExercise' => [self::ROLE_ADMIN],
         ],
         'diet' => [
-            'index' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
-            'show' => [self::ROLE_ADMIN, self::ROLE_EMPLOYEE],
+            'index' => [self::ROLE_ADMIN],
+            'show' => [self::ROLE_ADMIN],
             'create' => [self::ROLE_ADMIN],
             'store' => [self::ROLE_ADMIN],
             'edit' => [self::ROLE_ADMIN],
