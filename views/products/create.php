@@ -118,6 +118,25 @@ require __DIR__ . '/../layouts/header.php';
     </div>
 
     <div class="form-group">
+        <label for="image_url">Imagen de Galería (opcional)</label>
+        <select id="image_url"
+                name="image_url"
+                class="<?php echo isset($errors['image_url']) ? 'error' : ''; ?>">
+            <?php $selectedImage = (string) ($formData['image_url'] ?? ''); ?>
+            <option value="">Sin imagen</option>
+            <?php foreach (Product::availableImages() as $imgPath => $imgLabel): ?>
+                <option value="<?php echo Security::e($imgPath); ?>"
+                        <?php echo $selectedImage === $imgPath ? 'selected' : ''; ?>>
+                    <?php echo Security::e($imgLabel); ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+        <?php if (isset($errors['image_url'])): ?>
+            <span class="error-message"><?php echo Security::e($errors['image_url']); ?></span>
+        <?php endif; ?>
+    </div>
+
+    <div class="form-group">
         <label for="description">Descripción</label>
         <textarea id="description"
                   name="description"

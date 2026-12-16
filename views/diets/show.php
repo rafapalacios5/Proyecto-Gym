@@ -38,42 +38,56 @@ $allMealTypes = DietMeal::allMealTypes();
 </div>
 
 <section class="detail-card" aria-label="Resumen del plan alimenticio">
-    <dl class="detail-grid">
-        <dt>Miembro</dt>
-        <dd><?php echo Security::e($plan['member_name'] . ' (' . $plan['member_email'] . ')'); ?></dd>
+    <?php
+    $planImage = (string) ($plan['image_url'] ?? '');
+    $hasCover = $planImage !== '' && Validator::isValidLocalImagePath($planImage);
+    ?>
+    <div class="<?php echo $hasCover ? 'detail-with-media' : ''; ?>">
+        <?php if ($hasCover): ?>
+            <img src="<?php echo Security::e($planImage); ?>"
+                 alt="<?php echo Security::e($plan['name']); ?>"
+                 width="280"
+                 height="210"
+                 decoding="async"
+                 class="detail-media-cover">
+        <?php endif; ?>
+        <dl class="detail-grid">
+            <dt>Miembro</dt>
+            <dd><?php echo Security::e($plan['member_name'] . ' (' . $plan['member_email'] . ')'); ?></dd>
 
-        <dt>Objetivo general</dt>
-        <dd><?php echo Security::e($plan['goal'] ?? '-'); ?></dd>
+            <dt>Objetivo general</dt>
+            <dd><?php echo Security::e($plan['goal'] ?? '-'); ?></dd>
 
-        <dt>Meta calórica referencial</dt>
-        <dd>
-            <?php if ($plan['daily_calories_target'] !== null): ?>
-                <?php echo Security::e($plan['daily_calories_target']); ?> kcal / día
-            <?php else: ?>
-                No definida
-            <?php endif; ?>
-        </dd>
+            <dt>Meta calórica referencial</dt>
+            <dd>
+                <?php if ($plan['daily_calories_target'] !== null): ?>
+                    <?php echo Security::e($plan['daily_calories_target']); ?> kcal / día
+                <?php else: ?>
+                    No definida
+                <?php endif; ?>
+            </dd>
 
-        <dt>Vigencia</dt>
-        <dd>
-            <?php echo Security::e($plan['start_date']); ?>
-            <?php if (!empty($plan['end_date'])): ?>
-                hasta <?php echo Security::e($plan['end_date']); ?>
-            <?php else: ?>
-                (sin fecha de fin)
-            <?php endif; ?>
-        </dd>
+            <dt>Vigencia</dt>
+            <dd>
+                <?php echo Security::e($plan['start_date']); ?>
+                <?php if (!empty($plan['end_date'])): ?>
+                    hasta <?php echo Security::e($plan['end_date']); ?>
+                <?php else: ?>
+                    (sin fecha de fin)
+                <?php endif; ?>
+            </dd>
 
-        <dt>Estado</dt>
-        <dd>
-            <span class="badge <?php echo $isActive ? 'badge-success' : 'badge-warning'; ?>">
-                <?php echo Security::e(DietPlan::statusLabel((string) $plan['status'])); ?>
-            </span>
-        </dd>
+            <dt>Estado</dt>
+            <dd>
+                <span class="badge <?php echo $isActive ? 'badge-success' : 'badge-warning'; ?>">
+                    <?php echo Security::e(DietPlan::statusLabel((string) $plan['status'])); ?>
+                </span>
+            </dd>
 
-        <dt>Notas</dt>
-        <dd><?php echo Security::e($plan['notes'] ?? '-'); ?></dd>
-    </dl>
+            <dt>Notas</dt>
+            <dd><?php echo Security::e($plan['notes'] ?? '-'); ?></dd>
+        </dl>
+    </div>
 </section>
 
 <h3>Programación Semanal (Lunes a Domingo)</h3>

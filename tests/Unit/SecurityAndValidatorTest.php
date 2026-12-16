@@ -71,4 +71,17 @@ final class SecurityAndValidatorTest extends TestCase
         self::assertNull(Validator::positiveDecimal('10.999'));
         self::assertSame(0.0, Validator::nonNegativeDecimal('0'));
     }
+
+    public function testLocalImagePathValidation(): void
+    {
+        self::assertTrue(Validator::isValidLocalImagePath('/assets/img/products/proteina.jpg'));
+        self::assertTrue(Validator::isValidLocalImagePath('/assets/img/routines/hipertrofia.jpg'));
+        self::assertTrue(Validator::isValidLocalImagePath('/assets/img/diets/balanceado.jpg'));
+
+        self::assertFalse(Validator::isValidLocalImagePath(''));
+        self::assertFalse(Validator::isValidLocalImagePath('https://example.com/foto.jpg'));
+        self::assertFalse(Validator::isValidLocalImagePath('/assets/img/products/../etc/passwd.jpg'));
+        self::assertFalse(Validator::isValidLocalImagePath('javascript:alert(1)'));
+        self::assertFalse(Validator::isValidLocalImagePath('/assets/img/other/test.jpg'));
+    }
 }

@@ -76,11 +76,25 @@ $canToggle = Auth::can('diet', 'toggleStatus');
                     <?php $isActive = ((string) $plan['status'] === 'active'); ?>
                     <tr>
                         <td>
-                            <strong><?php echo Security::e($plan['name']); ?></strong>
-                            <?php if (!empty($plan['goal'])): ?>
-                                <br>
-                                <small><?php echo Security::e($plan['goal']); ?></small>
-                            <?php endif; ?>
+                            <div class="media-cell">
+                                <?php $imgUrl = (string) ($plan['image_url'] ?? ''); ?>
+                                <?php if ($imgUrl !== '' && Validator::isValidLocalImagePath($imgUrl)): ?>
+                                    <img src="<?php echo Security::e($imgUrl); ?>"
+                                         alt="<?php echo Security::e($plan['name']); ?>"
+                                         width="72"
+                                         height="48"
+                                         loading="lazy"
+                                         decoding="async"
+                                         class="media-thumb">
+                                <?php endif; ?>
+                                <div class="media-meta">
+                                    <strong><?php echo Security::e($plan['name']); ?></strong>
+                                    <?php if (!empty($plan['goal'])): ?>
+                                        <br>
+                                        <small><?php echo Security::e($plan['goal']); ?></small>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
                         </td>
                         <td>
                             <?php echo Security::e($plan['member_name']); ?>

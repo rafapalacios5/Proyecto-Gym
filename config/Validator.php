@@ -185,4 +185,16 @@ class Validator
 
         return preg_match('/[A-Za-z]/', $password) === 1 && preg_match('/[0-9]/', $password) === 1;
     }
+
+    /**
+     * Valida que una ruta de imagen apunte estrictamente a la galería local (CSP 'self').
+     */
+    public static function isValidLocalImagePath(string $path): bool
+    {
+        if ($path === '' || strlen($path) > 255) {
+            return false;
+        }
+
+        return preg_match('#^/assets/img/(products|routines|diets)/[a-z0-9_-]+\.(jpg|jpeg|png|webp)$#', $path) === 1;
+    }
 }

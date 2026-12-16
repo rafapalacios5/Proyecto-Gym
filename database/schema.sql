@@ -328,9 +328,12 @@ CREATE TABLE IF NOT EXISTS workout_routines (
     end_date DATE CHECK (end_date IS NULL OR end_date >= start_date),
     status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'finished')),
     notes TEXT,
+    image_url VARCHAR(255),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+ALTER TABLE workout_routines ADD COLUMN IF NOT EXISTS image_url VARCHAR(255);
 
 CREATE TABLE IF NOT EXISTS routine_exercises (
     id SERIAL PRIMARY KEY,
@@ -365,9 +368,12 @@ CREATE TABLE IF NOT EXISTS diet_plans (
     end_date DATE CHECK (end_date IS NULL OR end_date >= start_date),
     status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'finished')),
     notes TEXT,
+    image_url VARCHAR(255),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+ALTER TABLE diet_plans ADD COLUMN IF NOT EXISTS image_url VARCHAR(255);
 
 CREATE TABLE IF NOT EXISTS diet_meals (
     id SERIAL PRIMARY KEY,
@@ -427,9 +433,12 @@ CREATE TABLE IF NOT EXISTS products (
     stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
     min_stock INTEGER NOT NULL DEFAULT 5 CHECK (min_stock >= 0),
     status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive')),
+    image_url VARCHAR(255),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+ALTER TABLE products ADD COLUMN IF NOT EXISTS image_url VARCHAR(255);
 
 CREATE TABLE IF NOT EXISTS product_sales (
     id SERIAL PRIMARY KEY,
@@ -466,9 +475,9 @@ CREATE INDEX IF NOT EXISTS idx_product_sales_product_member
 CREATE INDEX IF NOT EXISTS idx_stock_movements_product_date
     ON product_stock_movements (product_id, created_at DESC);
 
-INSERT INTO products (sku, name, category, description, price, stock, min_stock, status) VALUES
-    ('SUP-001', 'Proteína Whey 2lb', 'Suplementos', 'Proteína concentrada sabor vainilla 2 lb', 45.00, 12, 5, 'active'),
-    ('BEB-001', 'Bebida Isotónica 500ml', 'Bebidas', 'Hidratación con electrolitos', 2.50, 30, 10, 'active'),
-    ('ACC-001', 'Guantes de Entrenamiento', 'Accesorios', 'Guantes acolchados con soporte de muñeca', 18.00, 8, 4, 'active'),
-    ('IND-001', 'Camiseta Deportiva Dry-Fit', 'Indumentaria', 'Tela transpirable de secado rápido', 22.00, 4, 5, 'active')
+INSERT INTO products (sku, name, category, description, price, stock, min_stock, status, image_url) VALUES
+    ('SUP-001', 'Proteína Whey 2lb', 'Suplementos', 'Proteína concentrada sabor vainilla 2 lb', 45.00, 12, 5, 'active', '/assets/img/products/proteina.jpg'),
+    ('BEB-001', 'Bebida Isotónica 500ml', 'Bebidas', 'Hidratación con electrolitos', 2.50, 30, 10, 'active', '/assets/img/products/bebida.jpg'),
+    ('ACC-001', 'Guantes de Entrenamiento', 'Accesorios', 'Guantes acolchados con soporte de muñeca', 18.00, 8, 4, 'active', '/assets/img/products/accesorios.jpg'),
+    ('IND-001', 'Camiseta Deportiva Dry-Fit', 'Indumentaria', 'Tela transpirable de secado rápido', 22.00, 4, 5, 'active', '/assets/img/products/indumentaria.jpg')
 ON CONFLICT (sku) DO NOTHING;

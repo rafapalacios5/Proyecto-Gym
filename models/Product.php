@@ -137,7 +137,8 @@ class Product
      *     price: float,
      *     stock: int,
      *     min_stock: int,
-     *     status?: string
+     *     status?: string,
+     *     image_url?: ?string
      * } $data
      */
     public function create(array $data, ?int $userId = null): int
@@ -145,8 +146,12 @@ class Product
         $this->db->beginTransaction();
 
         try {
-            $sql = 'INSERT INTO products (sku, name, category, description, price, stock, min_stock, status)
-                    VALUES (:sku, :name, :category, :description, :price, :stock, :min_stock, :status)';
+            $imageUrl = $data['image_url'] ?? null;
+            $sql = 'INSERT INTO products (
+                        sku, name, category, description, price, stock, min_stock, status, image_url
+                    ) VALUES (
+                        :sku, :name, :category, :description, :price, :stock, :min_stock, :status, :image_url
+                    )';
             $stmt = $this->db->prepare($sql);
             $stmt->execute([
                 'sku' => strtoupper(trim($data['sku'])),
@@ -159,6 +164,7 @@ class Product
                 'stock' => $data['stock'],
                 'min_stock' => $data['min_stock'],
                 'status' => $data['status'] ?? 'active',
+                'image_url' => ($imageUrl !== null && $imageUrl !== '') ? $imageUrl : null,
             ]);
             $productId = (int) $this->db->lastInsertId();
 
@@ -202,11 +208,13 @@ class Product
      *     description: ?string,
      *     price: float,
      *     min_stock: int,
-     *     status: string
+     *     status: string,
+     *     image_url?: ?string
      * } $data
      */
     public function update(int $id, array $data): bool
     {
+        $imageUrl = $data['image_url'] ?? null;
         $sql = 'UPDATE products
                 SET sku = :sku,
                     name = :name,
@@ -215,6 +223,7 @@ class Product
                     price = :price,
                     min_stock = :min_stock,
                     status = :status,
+                    image_url = :image_url,
                     updated_at = CURRENT_TIMESTAMP
                 WHERE id = :id';
         $stmt = $this->db->prepare($sql);
@@ -230,6 +239,7 @@ class Product
             'price' => $data['price'],
             'min_stock' => $data['min_stock'],
             'status' => $data['status'],
+            'image_url' => ($imageUrl !== null && $imageUrl !== '') ? $imageUrl : null,
         ]);
     }
 
@@ -261,5 +271,22 @@ class Product
         ];
 
         return $labels[$status] ?? 'Desconocido';
+    }
+
+    /**
+     * Galería local curada de imágenes disponibles para productos (CSP 'self').
+     *
+     * @return array<string, string>
+     */
+    public static function availableImages(): array
+    {
+        return [
+            '/assets/img/products/proteina.jpg' => 'Suplementos / Proteína',
+            '/assets/img/products/bebida.jpg' => 'Bebidas / Hidratación',
+            '/assets/img/products/accesorios.jpg' => 'Accesorios de Entrenamiento',
+            '/assets/img/products/indumentaria.jpg' => 'Indumentaria Deportiva',
+            '/assets/img/products/equipamiento.jpg' => 'Equipamiento y Pesas',
+            '/assets/img/products/snacks.jpg' => 'Snacks Fitness',
+        ];
     }
 }

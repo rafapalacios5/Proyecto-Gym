@@ -31,39 +31,53 @@ $allDays = RoutineExercise::allDays();
 </div>
 
 <section class="detail-card" aria-label="Resumen de la rutina">
-    <dl class="detail-grid">
-        <dt>Miembro</dt>
-        <dd><?php echo Security::e($routine['member_name'] . ' (' . $routine['member_email'] . ')'); ?></dd>
+    <?php
+    $routineImage = (string) ($routine['image_url'] ?? '');
+    $hasCover = $routineImage !== '' && Validator::isValidLocalImagePath($routineImage);
+    ?>
+    <div class="<?php echo $hasCover ? 'detail-with-media' : ''; ?>">
+        <?php if ($hasCover): ?>
+            <img src="<?php echo Security::e($routineImage); ?>"
+                 alt="<?php echo Security::e($routine['name']); ?>"
+                 width="280"
+                 height="210"
+                 decoding="async"
+                 class="detail-media-cover">
+        <?php endif; ?>
+        <dl class="detail-grid">
+            <dt>Miembro</dt>
+            <dd><?php echo Security::e($routine['member_name'] . ' (' . $routine['member_email'] . ')'); ?></dd>
 
-        <dt>Instructor responsable</dt>
-        <dd><?php echo Security::e($routine['instructor_name'] ?? 'Sin asignar'); ?></dd>
+            <dt>Instructor responsable</dt>
+            <dd><?php echo Security::e($routine['instructor_name'] ?? 'Sin asignar'); ?></dd>
 
-        <dt>Objetivo</dt>
-        <dd><?php echo Security::e($routine['goal'] ?? '-'); ?></dd>
+            <dt>Objetivo</dt>
+            <dd><?php echo Security::e($routine['goal'] ?? '-'); ?></dd>
 
-        <dt>Nivel</dt>
-        <dd><?php echo Security::e(WorkoutRoutine::levelLabel((string) $routine['level'])); ?></dd>
+            <dt>Nivel</dt>
+            <dd><?php echo Security::e(WorkoutRoutine::levelLabel((string) $routine['level'])); ?></dd>
 
-        <dt>Vigencia</dt>
-        <dd>
-            <?php echo Security::e($routine['start_date']); ?>
-            <?php if (!empty($routine['end_date'])): ?>
-                hasta <?php echo Security::e($routine['end_date']); ?>
-            <?php else: ?>
-                (sin fecha de fin)
-            <?php endif; ?>
-        </dd>
+            <dt>Vigencia</dt>
+            <dd>
+                <?php echo Security::e($routine['start_date']); ?>
+                <?php if (!empty($routine['end_date'])): ?>
+                    hasta <?php echo Security::e($routine['end_date']); ?>
+                <?php else: ?>
+                    (sin fecha de fin)
+                <?php endif; ?>
+            </dd>
 
-        <dt>Estado</dt>
-        <dd>
-            <span class="badge <?php echo $isActive ? 'badge-success' : 'badge-warning'; ?>">
-                <?php echo Security::e(WorkoutRoutine::statusLabel((string) $routine['status'])); ?>
-            </span>
-        </dd>
+            <dt>Estado</dt>
+            <dd>
+                <span class="badge <?php echo $isActive ? 'badge-success' : 'badge-warning'; ?>">
+                    <?php echo Security::e(WorkoutRoutine::statusLabel((string) $routine['status'])); ?>
+                </span>
+            </dd>
 
-        <dt>Observaciones</dt>
-        <dd><?php echo Security::e($routine['notes'] ?? '-'); ?></dd>
-    </dl>
+            <dt>Observaciones</dt>
+            <dd><?php echo Security::e($routine['notes'] ?? '-'); ?></dd>
+        </dl>
+    </div>
 </section>
 
 <h3>Planificación Semanal (Lunes a Domingo)</h3>
