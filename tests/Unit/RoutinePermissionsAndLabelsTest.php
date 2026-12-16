@@ -28,11 +28,9 @@ final class RoutinePermissionsAndLabelsTest extends TestCase
             self::assertFalse(Permissions::can('instructor', 'routine', $action), "instructor::$action");
         }
 
-        // Employee tiene únicamente acceso de lectura (CP-RUT-05)
-        self::assertTrue(Permissions::can('employee', 'routine', 'index'));
-        self::assertTrue(Permissions::can('employee', 'routine', 'show'));
-        foreach (array_diff($allActions, ['index', 'show']) as $writeAction) {
-            self::assertFalse(Permissions::can('employee', 'routine', $writeAction), "employee::$writeAction");
+        // Employee no tiene acceso al módulo administrativo de rutinas (CP-RUT-05)
+        foreach ($allActions as $action) {
+            self::assertFalse(Permissions::can('employee', 'routine', $action), "employee::$action");
         }
     }
 

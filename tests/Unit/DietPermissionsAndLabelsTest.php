@@ -26,11 +26,9 @@ final class DietPermissionsAndLabelsTest extends TestCase
             self::assertFalse(Permissions::can('instructor', 'diet', $action), "instructor::$action");
         }
 
-        // Employee tiene únicamente acceso de lectura (CP-DIE-06)
-        self::assertTrue(Permissions::can('employee', 'diet', 'index'));
-        self::assertTrue(Permissions::can('employee', 'diet', 'show'));
-        foreach (array_diff($allActions, ['index', 'show']) as $writeAction) {
-            self::assertFalse(Permissions::can('employee', 'diet', $writeAction), "employee::$writeAction");
+        // Employee no tiene acceso al módulo administrativo de dietas (CP-DIE-06)
+        foreach ($allActions as $action) {
+            self::assertFalse(Permissions::can('employee', 'diet', $action), "employee::$action");
         }
     }
 

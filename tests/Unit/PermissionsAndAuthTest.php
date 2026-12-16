@@ -31,20 +31,22 @@ final class PermissionsAndAuthTest extends TestCase
         self::assertTrue(Permissions::can('admin', 'class', 'store'));
         self::assertTrue(Permissions::can('admin', 'payment', 'store'));
 
-        // Employee gestiona operaciones cotidianas, pero NO usuarios, instructores ni clases
+        // Employee gestiona únicamente sus módulos operativos; módulos exclusivos de admin bloqueados
         self::assertTrue(Permissions::can('employee', 'member', 'store'));
         self::assertTrue(Permissions::can('employee', 'payment', 'store'));
-        self::assertTrue(Permissions::can('employee', 'instructor', 'index'));
-        self::assertTrue(Permissions::can('employee', 'instructor', 'show'));
-        self::assertTrue(Permissions::can('employee', 'class', 'index'));
         self::assertFalse(Permissions::can('employee', 'user', 'index'));
         self::assertFalse(Permissions::can('employee', 'user', 'store'));
+        self::assertFalse(Permissions::can('employee', 'instructor', 'index'));
+        self::assertFalse(Permissions::can('employee', 'instructor', 'show'));
         self::assertFalse(Permissions::can('employee', 'instructor', 'create'));
         self::assertFalse(Permissions::can('employee', 'instructor', 'update'));
         self::assertFalse(Permissions::can('employee', 'instructor', 'deactivate'));
+        self::assertFalse(Permissions::can('employee', 'class', 'index'));
         self::assertFalse(Permissions::can('employee', 'class', 'create'));
         self::assertFalse(Permissions::can('employee', 'class', 'store'));
         self::assertFalse(Permissions::can('employee', 'class', 'delete'));
+        self::assertFalse(Permissions::can('employee', 'routine', 'index'));
+        self::assertFalse(Permissions::can('employee', 'diet', 'index'));
 
         // El rol instructor ya no existe ni posee permisos en ningún módulo
         $controllers = [

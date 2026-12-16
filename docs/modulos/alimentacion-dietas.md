@@ -32,7 +32,7 @@ Permitir registrar, organizar y consultar **planes de alimentación y dietas sem
 | Rol | Planes alimenticios (`diet_plans`) | Comidas semanales (`diet_meals`) |
 | :--- | :--- | :--- |
 | `admin` | CRUD completo, activar/finalizar | CRUD completo |
-| `employee` | Lectura | Lectura |
+| `employee` | Sin acceso (`HTTP 403`) | Sin acceso (`HTTP 403`) |
 
 ---
 
